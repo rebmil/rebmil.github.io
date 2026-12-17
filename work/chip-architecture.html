@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the AI Chip — Rebecca G Miller</title>
+<meta name="description" content="A visual breakdown of the physical architecture of AI accelerators from Nvidia, Google, Amazon and SpaceXAI.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="story">
+<div class="wrap">
+  <header class="masthead">
+    <a class="masthead-name" href="/">Rebecca G Miller</a>
+    <nav class="masthead-nav">
+      <a href="/about.html">About</a>
+      <a href="/work.html" class="active">Work</a>
+      <a href="/media.html">Currently Consuming</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+
+  <!-- ===== hero ===== -->
+  <section class="band band-hero">
+    <div class="story-col">
+      <p class="kicker">Work · Explainer · Dec 2026</p>
+      <h1 class="story-title">What's actually <span class="mark">inside</span> an AI chip?</h1>
+      <p class="story-dek">Nvidia, Google, Amazon and SpaceXAI all spend billions on silicon to train models. Their chips look alike from a distance. Up close, each company made different bets about where the math happens, where the memory sits, and how many chips can work as one.</p>
+      <p class="byline">By Rebecca G Miller</p>
+    </div>
+  </section>
+
+  <!-- ===== scrolly: anatomy ===== -->
+  <section class="story-col">
+    <p class="lede">Every AI accelerator shipping today, whether it's called a GPU, a TPU or a Trainium, is built from the same four physical parts. Scroll to build one.</p>
+  </section>
+
+  <section class="scrolly" id="anatomy">
+    <figure class="scrolly-graphic" aria-label="Diagram of an AI accelerator package">
+      <svg viewBox="0 0 400 300" role="img" aria-labelledby="pkg-title" id="pkg">
+        <title id="pkg-title">Schematic of an accelerator package: compute dies in the middle, HBM memory stacks on either side, sitting on a silicon interposer, with links leaving the package.</title>
+        <g class="pkg-links">
+          <path d="M200 40 V8 M200 260 V292 M30 150 H4 M370 150 H396" />
+          <path d="M150 40 V14 M250 40 V14 M150 260 V286 M250 260 V286" />
+        </g>
+        <rect class="pkg-substrate" x="20" y="30" width="360" height="240" rx="6" />
+        <rect class="pkg-interposer" x="40" y="55" width="320" height="190" rx="3" />
+        <g class="pkg-hbm">
+          <rect x="55" y="70" width="48" height="36" rx="2" /><rect x="55" y="114" width="48" height="36" rx="2" />
+          <rect x="55" y="158" width="48" height="36" rx="2" /><rect x="55" y="202" width="48" height="30" rx="2" />
+          <rect x="297" y="70" width="48" height="36" rx="2" /><rect x="297" y="114" width="48" height="36" rx="2" />
+          <rect x="297" y="158" width="48" height="36" rx="2" /><rect x="297" y="202" width="48" height="30" rx="2" />
+        </g>
+        <g class="pkg-die">
+          <rect x="118" y="70" width="80" height="162" rx="2" />
+          <rect x="202" y="70" width="80" height="162" rx="2" />
+          <g class="pkg-cores">
+            <path d="M128 86 h60 M128 102 h60 M128 118 h60 M128 134 h60 M128 150 h60 M128 166 h60 M128 182 h60 M128 198 h60 M128 214 h60" />
+            <path d="M212 86 h60 M212 102 h60 M212 118 h60 M212 134 h60 M212 150 h60 M212 166 h60 M212 182 h60 M212 198 h60 M212 214 h60" />
+          </g>
+        </g>
+        <g class="pkg-labels">
+          <text x="200" y="152" class="lbl lbl-die">compute</text>
+          <text x="79" y="62" class="lbl lbl-hbm">HBM</text>
+          <text x="321" y="62" class="lbl lbl-hbm">HBM</text>
+          <text x="200" y="262" class="lbl lbl-interposer">interposer</text>
+          <text x="214" y="22" class="lbl lbl-links" text-anchor="start">links out</text>
+        </g>
+      </svg>
+      <figcaption>Schematic. Not to scale.</figcaption>
+    </figure>
+
+    <div class="scrolly-steps">
+      <div class="step" data-step="die">
+        <p class="step-num">01 · Compute</p>
+        <p><strong>The compute die</strong> is a slab of silicon holding tens or hundreds of billions of transistors, arranged into blocks built to multiply matrices. Nvidia calls them tensor cores, Google calls them matrix units, and Amazon calls them NeuronCores. Big chips now use <em>two</em> dies side by side, because a single die can't be larger than the lithography machine's printable field, about 26 × 33 mm.</p>
+      </div>
+      <div class="step" data-step="hbm">
+        <p class="step-num">02 · Memory</p>
+        <p><strong>High-bandwidth memory (HBM)</strong> is DRAM stacked 8 to 12 layers tall and placed millimeters from the compute die. A model's weights live here. For most AI work the bottleneck isn't how fast the chip can multiply, it's how fast it can <em>feed</em> the multipliers, and that is set by HBM bandwidth.</p>
+      </div>
+      <div class="step" data-step="interposer">
+        <p class="step-num">03 · Packaging</p>
+        <p><strong>The interposer</strong> is a thin layer of silicon underneath that wires the dies and memory stacks together with thousands of tiny connections. TSMC's version, CoWoS, has become one of the tightest bottlenecks in the whole AI supply chain. Without it you have parts, not a chip.</p>
+      </div>
+      <div class="step" data-step="links">
+        <p class="step-num">04 · Links</p>
+        <p><strong>Chip-to-chip links</strong> leave the package so many accelerators can share one model. Nvidia uses NVLink, Google uses ICI, and Amazon uses NeuronLink. This is where the four companies differ most, because it decides how big a single "computer" can get.</p>
+      </div>
+      <div class="step" data-step="all">
+        <p class="step-num">05 · The whole thing</p>
+        <p>Put together, that's an accelerator. Every company builds roughly this shape. The interesting part is what each one chose to make <em>bigger</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== the four ===== -->
+  <section class="band band-alt">
+    <div class="story-col">
+      <h2 class="section-title">Four companies, four bets</h2>
+      <p>Pick a company to see its current flagship chip drawn on the same template.</p>
+
+      <div class="tabs" role="tablist" aria-label="Company">
+        <button role="tab" class="tab" data-co="nvidia" aria-selected="true">Nvidia</button>
+        <button role="tab" class="tab" data-co="google" aria-selected="false">Google</button>
+        <button role="tab" class="tab" data-co="amazon" aria-selected="false">Amazon</button>
+        <button role="tab" class="tab" data-co="spacexai" aria-selected="false">SpaceXAI</button>
+      </div>
+
+      <div class="co-panel" role="tabpanel" aria-live="polite">
+        <figure class="co-figure">
+          <svg viewBox="0 0 400 260" id="co-svg" role="img" aria-label=""></svg>
+        </figure>
+        <div class="co-text">
+          <p class="co-chip" id="co-chip"></p>
+          <p class="co-bet" id="co-bet"></p>
+          <dl class="spec" id="co-spec"></dl>
+          <p class="co-body" id="co-body"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== compare ===== -->
+  <section class="story-col">
+    <h2 class="section-title">Side by side</h2>
+    <p>Comparing raw compute is misleading, because each company quotes it in a different number format (FP4 versus FP8). Memory and scale are the fairer comparison.</p>
+
+    <div class="toggle" role="group" aria-label="Metric">
+      <button class="toggle-btn" data-metric="cap" aria-pressed="true">Memory per chip</button>
+      <button class="toggle-btn" data-metric="bw" aria-pressed="false">Memory bandwidth</button>
+      <button class="toggle-btn" data-metric="scale" aria-pressed="false">Chips acting as one</button>
+    </div>
+
+    <div class="bars" id="bars" aria-live="polite"></div>
+    <p class="chart-note" id="chart-note"></p>
+  </section>
+
+  <!-- ===== zoom out ===== -->
+  <section class="band band-dark">
+    <div class="story-col">
+      <h2 class="section-title">Zoom out: the chip isn't the computer</h2>
+      <p>A frontier model doesn't fit on one chip, or even on one rack. What matters is how many chips can share memory and talk at full speed, and each company draws that line in a different place.</p>
+
+      <ol class="ladder">
+        <li><span class="ladder-n">2</span><span class="ladder-t"><strong>dies</strong> in one Nvidia Rubin package, joined so tightly that software sees a single GPU.</span></li>
+        <li><span class="ladder-n">72</span><span class="ladder-t"><strong>GPUs</strong> in an Nvidia NVL72 rack, all connected through NVLink switches.</span></li>
+        <li><span class="ladder-n">144</span><span class="ladder-t"><strong>Trainium3 chips</strong> in an Amazon UltraServer, wired all-to-all through NeuronSwitch.</span></li>
+        <li><span class="ladder-n">9,216</span><span class="ladder-t"><strong>TPUs</strong> in one Google Ironwood pod, arranged as 64-chip cubes linked by optical switches that redirect light with tiny mirrors.</span></li>
+        <li><span class="ladder-n">~550,000</span><span class="ladder-t"><strong>Nvidia GPUs</strong> in SpaceXAI's Colossus 2 cluster in Memphis, as of Musk's September 2026 count. That's a network of racks rather than one memory domain, but it's the largest single training site reported.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="story-col">
+    <h2 class="section-title">What to take away</h2>
+    <ul class="takeaways">
+      <li><strong>Nvidia</strong> sells the most complete system: the chip, the rack, the switches and the software. Rubin pushes memory bandwidth higher than anything else on this page.</li>
+      <li><strong>Google</strong> built the largest single machine. Optical switching lets thousands of TPUs act as one, a bet it has refined over seven generations.</li>
+      <li><strong>Amazon</strong> competes on cost per token. Trainium3 is smaller per chip, but AWS doubles the chip count in its scale-up domain and controls the price.</li>
+      <li><strong>SpaceXAI</strong> is the buyer, not the builder. Its bet is speed of deployment at enormous scale on Nvidia hardware, with a custom chip reported but officially denied.</li>
+    </ul>
+
+    <h2 class="section-title">Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/" target="_blank" rel="noopener">Nvidia, Blackwell architecture</a></li>
+      <li><a href="https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era" target="_blank" rel="noopener">Nvidia developer blog, Inside Blackwell Ultra</a></li>
+      <li><a href="https://physicalailab.io/en/nvidia-rubin-gpu-specs-hbm4-bandwidth-vera-rubin-nvl72/" target="_blank" rel="noopener">Rubin GPU specs: launch vs. shipping bandwidth</a></li>
+      <li><a href="https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/" target="_blank" rel="noopener">AWS, Announcing EC2 Trn3 UltraServers</a></li>
+      <li><a href="https://introl.com/blog/google-tpu-architecture-complete-guide-7-generations" target="_blank" rel="noopener">Google TPU architecture: 7 generations</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/SpaceXAI" target="_blank" rel="noopener">SpaceXAI (Wikipedia)</a></li>
+      <li><a href="https://opensourcetrades.com/2026/09/25/elon-musk-says-xais-colossus-2-could-more-than-double-nvidia-chip-count-by-year-end/" target="_blank" rel="noopener">Musk on Colossus 2 GPU counts, Sep 2026</a></li>
+      <li><a href="https://www.techspot.com/news/115008-spacex-reportedly-designing-own-ai-chip-broadcom-but.html" target="_blank" rel="noopener">TechSpot, SpaceX reportedly designing chip with Broadcom; Musk denies</a></li>
+      <li><a href="https://mlq.ai/academy/how-chips-work/transistors-and-semiconductors/" target="_blank" rel="noopener">MLQ.ai, How Chips Work (background)</a></li>
+    </ul>
+    <p class="chart-note">Specs are vendor-published where available. Diagrams are schematic: die and memory-stack counts follow public specs, but sizes and placement are illustrative.</p>
+  </section>
+
+</main>
+
+<div class="wrap">
+  <footer class="footer">
+    <a href="/work.html">← Work</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- scrollytelling: highlight package parts ---------- */
+  var pkg = document.getElementById('pkg');
+  var steps = document.querySelectorAll('#anatomy .step');
+  function setStep(el) {
+    steps.forEach(function (s) { s.classList.toggle('is-active', s === el); });
+    pkg.setAttribute('data-show', el.getAttribute('data-step'));
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setStep(e.target); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { io.observe(s); });
+  }
+  setStep(steps[0]);
+
+  /* ---------- company panels ---------- */
+  var CO = {
+    nvidia: {
+      chip: 'Vera Rubin GPU · 2026',
+      bet: 'The bet: maximum memory bandwidth, plus the whole rack.',
+      dies: 2, hbm: 8, dieLabel: '2 compute dies', hbmLabel: '8 × HBM4',
+      spec: [['Transistors', '336 billion'], ['Memory', '288 GB HBM4'], ['Bandwidth', '19.2 TB/s (22 at launch)'], ['Compute', '50 PFLOPS NVFP4'], ['Link', 'NVLink 6'], ['Scale-up', '72 GPUs (NVL72)']],
+      body: 'Rubin follows Blackwell\'s design: two reticle-sized dies joined so tightly they behave as one GPU, surrounded by eight stacks of the new HBM4 memory. Nvidia\'s real product is the NVL72 rack, which pairs 72 of these GPUs with 36 Vera CPUs, all connected through NVLink switches into one giant GPU.'
+    },
+    google: {
+      chip: 'TPU v7 "Ironwood" · 2025–26',
+      bet: 'The bet: a systolic array, and the biggest single machine.',
+      dies: 1, hbm: 8, dieLabel: 'TensorCores + SparseCores', hbmLabel: '8 × HBM3e',
+      spec: [['Memory', '192 GB HBM3e'], ['Bandwidth', '7.37 TB/s'], ['Compute', '4.6 PFLOPS FP8'], ['Link', 'ICI, 1.2 TB/s'], ['Scale-up', '9,216 chips per pod'], ['Topology', '3D torus + optical switches']],
+      body: 'A TPU skips the GPU\'s thousands of general-purpose cores. Instead it has large systolic arrays, grids of multipliers that pass data from one neighbor to the next like a bucket brigade, so a number fetched from memory once gets used many times. Google spends its effort on the network: 64-chip cubes joined by optical circuit switches that physically steer light with mirrors.'
+    },
+    amazon: {
+      chip: 'Trainium3 · Dec 2025',
+      bet: 'The bet: good-enough chips, many of them, at a lower price.',
+      dies: 1, hbm: 4, dieLabel: '8 NeuronCore-v4', hbmLabel: '4 × HBM3e',
+      spec: [['Process', '3 nm (AWS\'s first)'], ['Memory', '144 GB HBM3e'], ['Bandwidth', '4.9 TB/s'], ['Compute', '2.52 PFLOPS FP8'], ['Link', 'NeuronLink + NeuronSwitch'], ['Scale-up', '144 chips (UltraServer)']],
+      body: 'Each NeuronCore contains separate tensor, vector, scalar and general-purpose (GPSIMD) engines. Per chip, Trainium3 is the smallest on this page. Amazon makes up for it by fitting 144 chips into one UltraServer with an all-to-all switch, and by pricing its own silicon below rented Nvidia GPUs.'
+    },
+    spacexai: {
+      chip: 'Nvidia GB200 / GB300 · Colossus 2',
+      bet: 'The bet: buy, don\'t build, and deploy faster than anyone.',
+      dies: 2, hbm: 8, dieLabel: 'Blackwell Ultra (Nvidia)', hbmLabel: '8 × HBM3e',
+      spec: [['Chip', 'Nvidia Blackwell Ultra (GB300)'], ['Memory', '288 GB HBM3e'], ['Link', 'NVLink 5, 1.8 TB/s'], ['Cluster', '~110k GB200 + ~440k GB300'], ['Site', 'Colossus 2, Memphis'], ['Own chip', 'Reported with Broadcom; Musk denies']],
+      body: 'SpaceXAI, formed when SpaceX acquired xAI in February 2026, has no accelerator of its own in production. It trains Grok on Nvidia Blackwell GPUs at a scale nobody else has publicly matched. Reuters has since reported a custom chip with Broadcom built by TSMC for around mid-2028. Musk called the report "not true," so the diagram shows Nvidia silicon.'
+    }
+  };
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function drawPackage(svg, d) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    el('rect', { x: 20, y: 20, width: 360, height: 220, rx: 6, 'class': 'pkg-substrate' }, svg);
+    el('rect', { x: 38, y: 40, width: 324, height: 180, rx: 3, 'class': 'pkg-interposer' }, svg);
+    var per = d.hbm / 2, top = 52, avail = 156, gap = 6;
+    var h = (avail - gap * (per - 1)) / per;
+    for (var side = 0; side < 2; side++) {
+      for (var i = 0; i < per; i++) {
+        el('rect', { x: side ? 300 : 52, y: top + i * (h + gap), width: 48, height: h, rx: 2, 'class': 'co-hbm' }, svg);
+      }
+    }
+    var dx = 116, dw = 168, dg = 6, w = (dw - dg * (d.dies - 1)) / d.dies;
+    for (var j = 0; j < d.dies; j++) {
+      el('rect', { x: dx + j * (w + dg), y: 52, width: w, height: 156, rx: 2, 'class': 'co-die' }, svg);
+    }
+    var t1 = el('text', { x: 200, y: 134, 'class': 'lbl lbl-on' }, svg); t1.textContent = d.dieLabel;
+    var t2 = el('text', { x: 200, y: 236, 'class': 'lbl' }, svg); t2.textContent = d.hbmLabel + ' on interposer';
+    svg.setAttribute('aria-label', d.chip + ': ' + d.dieLabel + ', ' + d.hbmLabel + '.');
+  }
+
+  var tabs = document.querySelectorAll('.tab');
+  var panel = document.querySelector('.co-panel');
+  function showCo(key) {
+    var d = CO[key];
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.co === key ? 'true' : 'false'); });
+    panel.setAttribute('data-co', key);
+    document.getElementById('co-chip').textContent = d.chip;
+    document.getElementById('co-bet').textContent = d.bet;
+    document.getElementById('co-body').textContent = d.body;
+    var dl = document.getElementById('co-spec'); dl.innerHTML = '';
+    d.spec.forEach(function (row) {
+      var dt = document.createElement('dt'); dt.textContent = row[0];
+      var dd = document.createElement('dd'); dd.textContent = row[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    drawPackage(document.getElementById('co-svg'), d);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { showCo(t.dataset.co); }); });
+  showCo('nvidia');
+
+  /* ---------- comparison bars ---------- */
+  var ROWS = [
+    { co: 'nvidia',   name: 'Nvidia Rubin' },
+    { co: 'spacexai', name: 'SpaceXAI (Nvidia GB300)' },
+    { co: 'google',   name: 'Google Ironwood' },
+    { co: 'amazon',   name: 'Amazon Trainium3' }
+  ];
+  var METRICS = {
+    cap:   { vals: [288, 288, 192, 144], fmt: function (v) { return v + ' GB'; }, log: false,
+             note: 'HBM capacity per chip. More memory means bigger models, or more users at once, per chip.' },
+    bw:    { vals: [19.2, 8, 7.37, 4.9], fmt: function (v) { return v + ' TB/s'; }, log: false,
+             note: 'HBM bandwidth per chip: how fast weights can be fed to the math units. Rubin shows Nvidia\'s shipping figure (22 TB/s was quoted at launch). The GB300 figure is Nvidia\'s published spec for Blackwell Ultra.' },
+    scale: { vals: [72, 72, 9216, 144], fmt: function (v) { return v.toLocaleString() + ' chips'; }, log: true,
+             note: 'Chips in one scale-up domain (one NVLink rack, TPU pod or UltraServer). Log scale: Google\'s pod is 128× Nvidia\'s rack.' }
+  };
+  var bars = document.getElementById('bars');
+  function showMetric(m) {
+    var M = METRICS[m];
+    document.querySelectorAll('.toggle-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.metric === m ? 'true' : 'false'); });
+    var max = Math.max.apply(null, M.vals);
+    var scale = function (v) { return M.log ? Math.log10(v) / Math.log10(max) : v / max; };
+    if (!bars.children.length) {
+      ROWS.forEach(function (r) {
+        var row = document.createElement('div'); row.className = 'bar-row'; row.dataset.co = r.co;
+        row.innerHTML = '<span class="bar-name"></span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val"></span>';
+        row.querySelector('.bar-name').textContent = r.name;
+        bars.appendChild(row);
+      });
+    }
+    Array.prototype.forEach.call(bars.children, function (row, i) {
+      row.querySelector('.bar-fill').style.width = (Math.max(scale(M.vals[i]), 0.02) * 100) + '%';
+      row.querySelector('.bar-val').textContent = M.fmt(M.vals[i]);
+    });
+    document.getElementById('chart-note').textContent = M.note;
+  }
+  document.querySelectorAll('.toggle-btn').forEach(function (b) { b.addEventListener('click', function () { showMetric(b.dataset.metric); }); });
+  showMetric('cap');
+})();
+</script>
+</body>
+</html>
