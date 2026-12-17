@@ -5,25 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Media — Rebecca Miller</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-<div class="wrap">
+<body class="cdmx">
+<header class="cx-top">
+  <a class="cx-name" href="/">Rebecca G Miller</a>
+  <nav class="cx-nav" aria-label="Site"><a href="/about.html">About</a><a href="/work.html">Work</a><a href="/media.html" class="active" aria-current="page">Currently Consuming</a></nav>
+</header>
 
-  <header class="masthead">
-    <a class="masthead-name" href="/">Rebecca G Miller</a>
-    <nav class="masthead-nav">
-      <a href="/about.html">About</a>
-      <a href="/work.html">Work</a>
-      <a href="/media.html" class="active">Currently Consuming</a>
-    </nav>
-  </header>
+<main id="content">
+  <section class="cx-hero">
+    <svg class="cx-art" viewBox="0 0 320 240" role="img" aria-label="Illustration: a pair of headphones resting on a stack of books, with music notes floating up">
+      <defs><clipPath id="cx-clip"><circle cx="160" cy="112" r="104"/></clipPath></defs>
+      <ellipse class="f-shadow nos" cx="160" cy="228" rx="78" ry="7"/>
+      <g clip-path="url(#cx-clip)">
+        <rect class="f-sky nos" x="40" y="0" width="240" height="240"/>
+        <rect class="f-wood" x="40" y="192" width="240" height="48"/>
+        <rect class="f-ox" x="102" y="172" width="116" height="20" rx="2"/>
+        <rect class="f-sea" x="112" y="152" width="100" height="20" rx="2"/>
+        <rect class="f-sun" x="98" y="132" width="104" height="20" rx="2"/>
+        <path class="n thin" d="M114 172 V192 M200 152 V172 M110 132 V152 M206 177 H214 M206 182 H214 M206 187 H214"/>
+        <path class="limb-o" d="M116 124 Q160 62 204 124"/>
+        <path class="band" d="M116 124 Q160 62 204 124"/>
+        <rect class="f-ink" x="104" y="112" width="20" height="26" rx="8"/>
+        <rect class="f-ink" x="196" y="112" width="20" height="26" rx="8"/>
+        <rect class="f-rose" x="118" y="116" width="8" height="18" rx="3"/>
+        <rect class="f-rose" x="194" y="116" width="8" height="18" rx="3"/>
+        <path class="n thin" d="M92 118 q-6 7 0 14 M84 112 q-10 13 0 26 M228 118 q6 7 0 14 M236 112 q10 13 0 26"/>
+        <g class="cx-float">
+          <path class="n" d="M81 96 V72 q8 2 10 10"/>
+          <circle class="f-ink" cx="76" cy="96" r="5"/>
+        </g>
+        <g class="cx-float cx-float-2">
+          <path class="n" d="M241 98 V74 q8 2 10 10"/>
+          <circle class="f-ink" cx="236" cy="98" r="5"/>
+        </g>
+      </g>
+      <circle class="n" cx="160" cy="112" r="104"/>
+    </svg>
+    <h1>Currently Consuming</h1>
+    <p class="cx-sub">Podcasts, papers, and videos I can't stop thinking about.</p>
+  </section>
 
-  <main>
+  <div class="cx-main">
 
-    <p class="eyebrow">Currently Consuming</p>
-
-    <p class="dek">Podcasts, papers, and videos I can't stop thinking about.</p>
 
     <!--
       Add entries here, newest first. Each entry:
@@ -80,8 +108,21 @@
         <p class="entry-note">Paper — Isomorphic Labs</p>
       </a>
     </div>
-  </main>
+  </div>
+</main>
 
-</div>
+<footer class="cx-foot">
+  <div class="cx-foot-in">
+    <p class="cx-foot-big">Rebecca G Miller</p>
+    <nav class="cx-foot-nav" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/work.html">Work</a>
+      <a href="/media.html">Currently Consuming</a>
+      <a href="https://www.linkedin.com/in/reb-mil/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/rebmil" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <p class="cx-foot-credit">Design inspired by The Pudding's <a href="https://pudding.cool/2022/09/cdmx/" target="_blank" rel="noopener">The Sounds of CDMX</a>. Illustrations drawn for this site.</p>
+  </div>
+</footer>
 </body>
 </html>

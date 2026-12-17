@@ -5,23 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work — Rebecca G Miller</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-<div class="wrap">
+<body class="cdmx">
+<header class="cx-top">
+  <a class="cx-name" href="/">Rebecca G Miller</a>
+  <nav class="cx-nav" aria-label="Site"><a href="/about.html">About</a><a href="/work.html" class="active" aria-current="page">Work</a><a href="/media.html">Currently Consuming</a></nav>
+</header>
 
-  <header class="masthead">
-    <a class="masthead-name" href="/">Rebecca G Miller</a>
-    <nav class="masthead-nav">
-      <a href="/about.html">About</a>
-      <a href="/work.html" class="active">Work</a>
-      <a href="/media.html">Currently Consuming</a>
-    </nav>
-  </header>
+<main id="content">
+  <section class="cx-hero">
+    <svg class="cx-art" viewBox="0 0 320 240" role="img" aria-label="Illustration: a desk lamp lights an open notebook with a bar chart, beside a computer chip and a mug">
+      <defs><clipPath id="cx-clip"><circle cx="160" cy="112" r="104"/></clipPath></defs>
+      <ellipse class="f-shadow nos" cx="160" cy="228" rx="78" ry="7"/>
+      <g clip-path="url(#cx-clip)">
+        <rect class="f-cream nos" x="40" y="0" width="240" height="240"/>
+        <g transform="rotate(-6 210 62)">
+          <rect class="f-paper" x="186" y="40" width="48" height="44"/>
+          <path class="n thin" d="M194 56 H226 M194 64 H222 M194 72 H214"/>
+          <circle class="f-ox" cx="210" cy="45" r="3"/>
+        </g>
+        <rect class="f-wood" x="40" y="140" width="240" height="100"/>
+        <path class="f-light nos" d="M110 110 L134 102 L216 168 L96 176 Z"/>
+        <path class="f-paper" d="M98 144 Q128 138 158 146 L158 178 Q128 172 98 176 Z"/>
+        <path class="f-paper" d="M158 146 Q188 138 218 144 L218 176 Q188 172 158 178 Z"/>
+        <path class="n thin" d="M106 152 Q128 148 150 154 M106 160 Q128 156 150 162 M106 168 Q128 164 150 170"/>
+        <rect class="f-sea" x="170" y="162" width="8" height="8"/>
+        <rect class="f-sun" x="182" y="157" width="8" height="13"/>
+        <rect class="f-ox" x="194" y="151" width="8" height="19"/>
+        <path class="n thin" d="M138 186 v-3 M144 186 v-3 M150 186 v-3 M156 186 v-3 M162 186 v-3 M138 204 v3 M144 204 v3 M150 204 v3 M156 204 v3 M162 204 v3"/>
+        <rect class="f-ink" x="134" y="186" width="32" height="18" rx="2"/>
+        <rect class="f-pink" x="142" y="190" width="16" height="10"/>
+        <path class="n thin cx-steam" d="M235 108 q-4 -6 0 -12 t0 -10 M243 108 q-4 -6 0 -12 t0 -10"/>
+        <path class="n" d="M250 120 q9 0 9 8 q0 8 -9 8"/>
+        <rect class="f-paper" x="228" y="114" width="22" height="28" rx="3"/>
+        <path class="n thin" d="M228 124 H250"/>
+        <ellipse class="f-green" cx="76" cy="142" rx="18" ry="5"/>
+        <path class="limb-o" d="M76 140 L64 100 L104 80"/>
+        <path class="lamp-arm" d="M76 140 L64 100 L104 80"/>
+        <circle class="f-ink" cx="64" cy="100" r="3"/>
+        <path class="f-green" d="M100 72 L114 68 L134 102 L110 110 Z"/>
+      </g>
+      <circle class="n" cx="160" cy="112" r="104"/>
+    </svg>
+    <h1>Work</h1>
+    <p class="cx-sub">Explainers, case studies and published research.</p>
+  </section>
 
-  <main>
+  <div class="cx-main">
 
-    <p class="eyebrow">Written accounts and analysis</p>
+
+    <h2 class="eyebrow">Written accounts and analysis</h2>
 
     <div class="log">
       <a class="entry" href="/work/chip-architecture.html">
@@ -47,7 +84,7 @@
       </a>
     </div>
 
-    <p class="eyebrow">Publications</p>
+    <h2 class="eyebrow">Publications</h2>
 
     <div class="log">
       <a class="entry" href="https://www.eurekaselect.com/article/124497" target="_blank" rel="noopener">
@@ -65,9 +102,21 @@
         <p class="entry-note">Journal of Undergraduate Chemistry Research — with Layng, Harris, Leising, Schroeder, Nguyen, Raab & Phelps</p>
       </a>
     </div>
+  </div>
+</main>
 
-  </main>
-
-</div>
+<footer class="cx-foot">
+  <div class="cx-foot-in">
+    <p class="cx-foot-big">Rebecca G Miller</p>
+    <nav class="cx-foot-nav" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/work.html">Work</a>
+      <a href="/media.html">Currently Consuming</a>
+      <a href="https://www.linkedin.com/in/reb-mil/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/rebmil" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <p class="cx-foot-credit">Design inspired by The Pudding's <a href="https://pudding.cool/2022/09/cdmx/" target="_blank" rel="noopener">The Sounds of CDMX</a>. Illustrations drawn for this site.</p>
+  </div>
+</footer>
 </body>
 </html>
