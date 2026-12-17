@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Recipes for a New Medicine — Rebecca G Miller</title>
+<meta name="description" content="How drugs were traditionally discovered, and how Isomorphic Labs, Chai Discovery, Biohub, Anthropic and Insilico Medicine are each using AI models to do it differently.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261217b">
+</head>
+<body class="rx">
+
+<header class="masthead rx-top">
+  <a class="masthead-name" href="/">Rebecca G Miller</a>
+  <nav class="masthead-nav">
+    <a href="/about.html">About</a>
+    <a href="/work.html" class="active" aria-current="page">Work</a>
+    <a href="/media.html">Brain Food</a>
+  </nav>
+</header>
+
+<div class="rx-layout" id="rx-layout">
+
+  <!-- ===== left: the sticky lab bench ===== -->
+  <div class="rx-bench" id="rx-bench" aria-hidden="true">
+
+    <!-- intro: an overhead lab bench -->
+    <svg class="rx-scene on" data-scene="intro" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <rect class="k-bg-intro" width="600" height="800"/>
+      <g class="k-grain" data-fill="grain"></g>
+      <g transform="translate(372 96) rotate(9)">
+        <rect class="k-plate" x="0" y="0" width="190" height="128" rx="10"/>
+        <g data-fill="mini-wells"></g>
+      </g>
+      <circle class="k-dish-rim" cx="290" cy="350" r="168"/>
+      <circle class="k-dish-in" cx="290" cy="350" r="152"/>
+      <g class="spin-slow" style="transform-origin: 290px 350px">
+        <g transform="translate(225 300)"><polygon class="k-mol" points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11"/><polygon class="k-mol" points="38,-22 57,-11 57,11 38,22 19,11 19,-11"/><circle class="k-atom-a" cx="57" cy="-11" r="6"/><circle class="k-atom-b" cx="-19" cy="11" r="6"/></g>
+        <g transform="translate(320 400) rotate(30)"><polygon class="k-mol" points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10"/><circle class="k-atom-a" cx="17" cy="10" r="5"/><line class="k-bond" x1="17" y1="-10" x2="40" y2="-22"/><circle class="k-atom-c" cx="40" cy="-22" r="6"/></g>
+        <g transform="translate(345 300) rotate(-20)"><polygon class="k-mol" points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8"/><circle class="k-atom-b" cx="0" cy="-16" r="5"/></g>
+        <g transform="translate(230 410)"><polygon class="k-mol" points="0,-14 12,-7 12,7 0,14 -12,7 -12,-7"/></g>
+      </g>
+      <g transform="translate(150 596) rotate(-24)"><rect class="k-cap-a" x="0" y="0" width="34" height="30" rx="15"/><rect class="k-cap-b" x="30" y="0" width="34" height="30" rx="15"/><rect class="k-cap-b" x="30" y="0" width="12" height="30"/></g>
+      <g transform="translate(430 560) rotate(32)"><rect class="k-cap-a" x="0" y="0" width="34" height="30" rx="15"/><rect class="k-cap-c" x="30" y="0" width="34" height="30" rx="15"/><rect class="k-cap-c" x="30" y="0" width="12" height="30"/></g>
+      <circle class="k-tab" cx="470" cy="660" r="20"/><line class="k-tab-line" x1="452" y1="660" x2="488" y2="660"/>
+      <circle class="k-tab" cx="80" cy="200" r="16"/><line class="k-tab-line" x1="66" y1="200" x2="94" y2="200"/>
+      <g transform="translate(44 470) rotate(-58)"><rect class="k-pipette" x="0" y="0" width="200" height="16" rx="8"/><rect class="k-pipette-tip" x="196" y="4" width="56" height="8" rx="4"/></g>
+    </svg>
+
+    <!-- classic: screen a library, funnel down to one drug -->
+    <svg class="rx-scene" data-scene="classic" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <rect class="k-bg-classic" width="600" height="800"/>
+      <text class="k-lbl" x="300" y="96" text-anchor="middle">screen hundreds of thousands of compounds…</text>
+      <rect class="k-plate" x="94" y="114" width="412" height="186" rx="14"/>
+      <g data-fill="wells"></g>
+      <path class="k-funnel" d="M140 330 L460 330 L336 466 L336 520 L264 520 L264 466 Z"/>
+      <g class="drops">
+        <circle class="k-drop d1" cx="300" cy="350" r="9"/>
+        <circle class="k-drop d2" cx="300" cy="350" r="9"/>
+        <circle class="k-drop d3" cx="300" cy="350" r="9"/>
+      </g>
+      <g transform="translate(254 540)"><rect class="k-cap-a" x="0" y="0" width="52" height="40" rx="20"/><rect class="k-cap-b" x="46" y="0" width="52" height="40" rx="20"/><rect class="k-cap-b" x="46" y="0" width="14" height="40"/></g>
+      <text class="k-lbl" x="300" y="612" text-anchor="middle">…to find one medicine</text>
+    </svg>
+
+    <!-- isomorphic: a molecule docking into a protein pocket -->
+    <svg class="rx-scene" data-scene="iso" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <rect class="k-bg-iso" width="600" height="800"/>
+      <g data-fill="gridlines"></g>
+      <path class="k-protein" d="M140 430 C108 334 160 248 246 238 C272 235 280 282 300 284 C320 286 328 235 354 238 C440 248 494 330 462 424 C444 496 384 556 300 556 C214 556 158 500 140 430 Z"/>
+      <path class="k-protein-in" d="M178 428 C160 356 196 292 248 286 C270 300 284 318 300 318 C316 318 330 300 352 286 C406 292 440 356 424 428 C408 486 360 522 300 522 C240 522 192 486 178 428 Z"/>
+      <path class="k-helix" d="M196 400 q18 -26 36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+      <path class="k-helix" d="M216 462 q18 -26 36 0 t36 0 t36 0 t36 0 t36 0"/>
+      <path class="k-pocket" d="M262 300 C276 318 324 318 338 300"/>
+      <g class="dock"><g transform="translate(300 190)">
+        <polygon class="k-lig" points="-20,-22 -1,-11 -1,11 -20,22 -39,11 -39,-11"/>
+        <polygon class="k-lig" points="18,-22 37,-11 37,11 18,22 -1,11 -1,-11"/>
+        <circle class="k-atom-a" cx="37" cy="-11" r="7"/><circle class="k-atom-c" cx="-39" cy="11" r="7"/>
+      </g></g>
+      <text class="k-lbl" x="300" y="122" text-anchor="middle">predict exactly how a molecule fits</text>
+    </svg>
+
+    <!-- chai: twenty designed antibodies, ~16% bind -->
+    <svg class="rx-scene" data-scene="chai" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <rect class="k-bg-chai" width="600" height="800"/>
+      <text class="k-lbl" x="300" y="128" text-anchor="middle">≤20 designs per target, tested once</text>
+      <g data-fill="antibodies"></g>
+      <text class="k-lbl" x="300" y="560" text-anchor="middle">about 1 in 6 designs bound its target</text>
+    </svg>
+
+    <!-- biohub: sequences in, structure out, open license -->
+    <svg class="rx-scene" data-scene="bio" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <rect class="k-bg-bio" width="600" height="800"/>
+      <g data-fill="sequences"></g>
+      <path class="k-arrow" d="M300 362 L300 398 M286 386 L300 400 L314 386"/>
+      <path class="k-ribbon" d="M120 450 C150 410 180 410 210 450 S270 490 300 450 S360 410 390 450 S450 490 480 450"/>
+      <path class="k-ribbon-b" d="M120 450 C150 410 180 410 210 450 S270 490 300 450 S360 410 390 450 S450 490 480 450"/>
+      <g transform="translate(300 540)">
+        <rect class="k-badge" x="-96" y="-24" width="192" height="48" rx="24"/>
+        <text class="k-badge-t" x="0" y="6" text-anchor="middle">MIT license · free</text>
+      </g>
+    </svg>
+
+    <!-- anthropic: one generalist model wired to every step -->
+    <svg class="rx-scene" data-scene="anth" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <rect class="k-bg-anth" width="600" height="800"/>
+      <g data-fill="spokes"></g>
+      <g transform="translate(300 340)">
+        <rect class="k-hub" x="-70" y="-46" width="140" height="92" rx="24"/>
+        <path class="k-hub" d="M-30 40 L-44 66 L-6 44 Z"/>
+        <circle class="k-dot t1" cx="-26" cy="0" r="8"/><circle class="k-dot t2" cx="0" cy="0" r="8"/><circle class="k-dot t3" cx="26" cy="0" r="8"/>
+      </g>
+    </svg>
+
+    <!-- insilico: a pill moving down the trial track -->
+    <svg class="rx-scene" data-scene="ins" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <rect class="k-bg-ins" width="600" height="800"/>
+      <line class="k-track" x1="210" y1="168" x2="210" y2="440"/>
+      <line class="k-track k-track-todo" x1="210" y1="440" x2="210" y2="508"/>
+      <g data-fill="stations"></g>
+      <circle class="k-ring" cx="210" cy="440" r="30"/>
+    </svg>
+
+    <!-- leftovers: a plate of six "cookies" -->
+    <svg class="rx-scene" data-scene="left" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <rect class="k-bg-left" width="600" height="800"/>
+      <circle class="k-plate-rim" cx="300" cy="350" r="214"/>
+      <circle class="k-plate-in" cx="300" cy="350" r="190"/>
+      <g data-fill="cookies"></g>
+    </svg>
+
+    <div class="rx-counters" id="rx-counters"></div>
+  </div>
+
+  <!-- ===== progress rail ===== -->
+  <nav class="rx-rail" id="rx-rail" aria-label="Story sections"></nav>
+
+  <!-- ===== right: the story ===== -->
+  <main class="rx-read">
+
+    <section class="rx-sec rx-intro" id="intro" data-scene="intro" data-label="Introduction">
+      <p class="rx-kicker">A visual explainer</p>
+      <h1 class="rx-h1">Six Recipes for a New Medicine</h1>
+      <p class="rx-dek">Drug discovery was built on trial and error. Now AI models are writing recipes.<br>Who's cooking what, and has any of it worked?</p>
+      <p class="rx-byline">By <strong>Rebecca G Miller</strong> · December 2026</p>
+
+      <p>Making a new medicine is one of the hardest things people do on purpose. Of the drug candidates that entered human trials between 2011 and 2020, only <strong>7.9%</strong> were eventually approved, and getting from a first human dose to approval took about <strong>ten and a half years</strong>. One widely cited estimate puts the cost of each approved drug, counting all the failures along the way, at <strong>$2.6 billion</strong>; other studies land well under half that.</p>
+      <p>So it's not surprising that some of the best-funded companies in AI have decided medicine is worth rewriting. What's surprising is how differently they're going about it. Some build narrow, purpose-built models that do one thing, like predicting exactly how a molecule nests into a protein, better than anything else. Others take a general-purpose frontier model and set it loose on every chore in the process, from designing antibodies to drafting regulatory paperwork. One gives its models away for free. One already has a drug in a late-stage trial.</p>
+      <p>To compare them, I borrowed a trick from a favorite <a href="https://pudding.cool/2018/05/cookies/" target="_blank" rel="noopener">Pudding story</a> that baked chocolate chip cookies from computer-written recipes. Think of each company as a different recipe for the same dish: what goes in, what comes out, how far it has gotten toward an actual medicine, and what it still hasn't proven. First, the classic.</p>
+    </section>
+
+    <!-- ===== 1. classic ===== -->
+    <section class="rx-sec" id="classic" data-scene="classic" data-label="The classic recipe">
+      <p class="rx-kicker">Recipe 1 · the baseline</p>
+      <h2 class="rx-h2">The Classic Recipe</h2>
+      <p class="rx-co">Traditional discovery, mostly by hand</p>
+      <div class="rx-meter" data-stage="6"></div>
+      <p class="rx-note">Reliable, slow and staggeringly expensive. Nearly every medicine in your cabinet came out of this kitchen, one experiment at a time.</p>
+      <a class="rx-btn" href="https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020" target="_blank" rel="noopener">See the success-rate data</a>
+
+      <p>For most of the last century, finding a drug has looked roughly the same. Biologists pick a target, usually a protein involved in the disease. Chemists hunt for a molecule that sticks to it, then spend years reshaping that molecule until it's potent, safe and something a factory can make. Then it goes into people. Click through the six steps:</p>
+
+      <div class="rx-steps" id="rx-steps">
+        <p class="rx-steps-title">Making a drug, step by step</p>
+        <div class="rx-steps-card" id="rx-steps-card" aria-live="polite"></div>
+        <div class="rx-steps-nav">
+          <button class="rx-steps-btn" id="rx-prev" aria-label="Previous step">‹</button>
+          <div class="rx-steps-dots" id="rx-dots"></div>
+          <button class="rx-steps-btn" id="rx-next" aria-label="Next step">›</button>
+        </div>
+      </div>
+
+      <p>The chemistry isn't the expensive part. Failure is. Phase II, the first time a drug has to show it actually helps patients, is the biggest wall: in BIO's data only <strong>28.9%</strong> of candidates got past it. Most of those failures are drugs that don't work well enough in people or turn out to be unsafe, and they're discovered late, after years of spending.</p>
+      <p>Every company below is trying to change one or more of those six steps. The labels on each step card show who is working where.</p>
+    </section>
+
+    <!-- ===== 2. isomorphic ===== -->
+    <section class="rx-sec" id="isomorphic" data-scene="iso" data-label="Isomorphic Labs">
+      <p class="rx-kicker">Recipe 2 · specialist model</p>
+      <h2 class="rx-h2">The Structure Specialist</h2>
+      <p class="rx-co co-iso">Isomorphic Labs · London</p>
+      <div class="rx-meter" data-stage="2"></div>
+      <p class="rx-note">A purpose-built engine for small-molecule drugs, from the team behind AlphaFold. Enormous funding, no human trial yet.</p>
+      <a class="rx-btn" href="https://www.isomorphiclabs.com/articles/the-isomorphic-labs-drug-design-engine-unlocks-a-new-frontier" target="_blank" rel="noopener">Read the IsoDDE report</a>
+
+      <p>Isomorphic was launched out of Google DeepMind in 2021 by Demis Hassabis, whose AlphaFold models learned to predict the 3D shape of proteins. Its bet: if a computer can see exactly how a drug molecule fits into a protein, and how tightly it holds on, chemists can skip much of the guess-and-check in steps 2 through 4.</p>
+      <p>In February 2026 it previewed the Isomorphic Labs Drug Design Engine, or IsoDDE. According to the company, IsoDDE more than doubles AlphaFold 3's accuracy on a hard benchmark of protein–ligand structures unlike its training data, predicts binding strength better than gold-standard physics simulations at a fraction of the time and cost, and can find new drug-binding pockets from a protein's amino-acid sequence alone. Those are the company's own results; the engine is proprietary and hasn't been independently tested.</p>
+      <p>The model stays in-house. Isomorphic uses it on its own pipeline and in research deals with Eli Lilly, Novartis (which expanded its collaboration in 2025) and, as of November, MSD. Investors are paying for the promise: a <strong>$2.1 billion</strong> Series B in May 2026, then a <strong>$5 billion</strong> Series C six months later.</p>
+      <p>What it hasn't shown yet is a drug in people. Company leaders have pointed to first clinical trials around the end of 2026; as of mid-December, none had been announced.</p>
+
+      <dl class="rx-card">
+        <div><dt>Model</dt><dd>Specialist, in-house (IsoDDE)</dd></div>
+        <div><dt>Makes</dt><dd>Small-molecule drugs</dd></div>
+        <div><dt>Business</dt><dd>Own pipeline plus pharma partners</dd></div>
+        <div><dt>Open?</dt><dd>No. Results shared as a technical report</dd></div>
+        <div><dt>Furthest stage</dt><dd>Preclinical</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== 3. chai ===== -->
+    <section class="rx-sec" id="chai" data-scene="chai" data-label="Chai Discovery">
+      <p class="rx-kicker">Recipe 3 · specialist model</p>
+      <h2 class="rx-h2">The Antibody Printer</h2>
+      <p class="rx-co co-chai">Chai Discovery · San Francisco</p>
+      <div class="rx-meter" data-stage="1"></div>
+      <p class="rx-note">Designs antibodies from scratch, often on the first try, and sold that ability to most of big pharma in a single year.</p>
+      <a class="rx-btn" href="https://www.biorxiv.org/content/10.1101/2025.07.05.663018" target="_blank" rel="noopener">Read the Chai-2 paper</a>
+
+      <p>Antibodies are the Y-shaped proteins your immune system uses to grab onto invaders, and they're among the best-selling kinds of drug. Traditionally, finding a new one means immunizing animals or screening huge libraries, testing thousands to millions of candidates to find a few that work.</p>
+      <p>Chai's model flips that. For its 2025 Chai-2 paper, the team picked <strong>52 targets</strong> that had no known antibody in the public Protein Data Bank, asked the model for at most 20 designs per target, and tested them in the lab once. About <strong>16%</strong> of designs bound their target, and <strong>half</strong> the targets got at least one hit. The loop from design to lab result took under two weeks. (The paper is a preprint written by the company.)</p>
+      <p>Most of what Chai has announced since is platform deals rather than drugs of its own. In 2026 alone it signed Eli Lilly (including a custom model trained on Lilly's own data), Pfizer, Novartis, argenx, Bristol Myers Squibb, GSK, Roche and, in December, Gilead, and raised a <strong>$400 million</strong> Series C in July.</p>
+
+      <dl class="rx-card">
+        <div><dt>Model</dt><dd>Specialist (Chai-2, Chai-3)</dd></div>
+        <div><dt>Makes</dt><dd>Antibodies and mini-proteins</dd></div>
+        <div><dt>Business</dt><dd>Licenses its platform to drugmakers</dd></div>
+        <div><dt>Open?</dt><dd>Design models are licensed, not public</dd></div>
+        <div><dt>Furthest stage</dt><dd>Discovery (partner programs undisclosed)</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== 4. biohub ===== -->
+    <section class="rx-sec" id="biohub" data-scene="bio" data-label="Biohub">
+      <p class="rx-kicker">Recipe 4 · open foundation models</p>
+      <h2 class="rx-h2">The Open Kitchen</h2>
+      <p class="rx-co co-bio">Biohub · Redwood City · nonprofit</p>
+      <div class="rx-meter" data-stage="1"></div>
+      <p class="rx-note">A nonprofit that gives its recipes away, and is paying to create the data everyone else will cook with.</p>
+      <a class="rx-btn" href="https://www.genengnews.com/topics/artificial-intelligence/biohub-releases-protein-biology-world-model-to-address-disease/" target="_blank" rel="noopener">Read about the ESM release</a>
+
+      <p>Biohub is the research nonprofit started by Priscilla Chan and Mark Zuckerberg. In late 2025 it pulled its science under one name, committed to AI-powered biology, and brought in the team behind EvolutionaryScale, makers of the ESM protein language models, with co-founder Alex Rives as head of science.</p>
+      <p>ESM learns the way a chatbot learns language, except the text is protein sequences: the model reads billions of them until it absorbs the grammar of how proteins fold and function. In May 2026 Biohub released ESMC, trained on about <strong>2.8 billion</strong> sequences; ESMFold2, which predicts the 3D structure of proteins and complexes; and the ESM Atlas, which maps 6.8 billion sequences and 1.1 billion predicted structures. All of it is free under an MIT license, including for companies.</p>
+      <p>To show it works for medicine, the team used ESMFold2 to design binders against five cancer and immunology targets. Lab-tested hit rates ran from <strong>36 to 88%</strong> for small mini-binders and 15 to 29% for antibody-style formats, and its PD-L1 binders restored immune-cell signaling in lab tests. That work is a preprint, not yet peer reviewed.</p>
+      <p>Biohub isn't trying to sell a drug. Its biggest bet is data: the <strong>$500 million</strong>, five-year Virtual Biology Initiative, launched in April 2026, to generate open datasets for a model that can predict how a human cell behaves. In October, Isomorphic Labs signed on as a founding member of the expanded effort.</p>
+
+      <dl class="rx-card">
+        <div><dt>Model</dt><dd>Biology foundation models (ESM family)</dd></div>
+        <div><dt>Makes</dt><dd>Open models and datasets, not drugs</dd></div>
+        <div><dt>Business</dt><dd>Philanthropy; free to use</dd></div>
+        <div><dt>Open?</dt><dd>Yes, MIT license</dd></div>
+        <div><dt>Furthest stage</dt><dd>Lab-validated designs</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== 5. anthropic ===== -->
+    <section class="rx-sec" id="anthropic" data-scene="anth" data-label="Anthropic">
+      <p class="rx-kicker">Recipe 5 · general frontier model</p>
+      <h2 class="rx-h2">The Generalist</h2>
+      <p class="rx-co co-anth">Anthropic · San Francisco</p>
+      <div class="rx-meter" data-stage="2"></div>
+      <p class="rx-note">One general-purpose model, Claude, put to work on every step, including the paperwork nobody else is automating.</p>
+      <a class="rx-btn" href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Read the progress report</a>
+
+      <p>Anthropic makes Claude, a frontier language model trained broadly rather than on proteins or chemistry. Its argument is that drug development doesn't have one bottleneck: the slow parts are spread across picking targets, designing molecules, manufacturing records, regulatory filings and trial planning. So instead of one specialist model, it points a generalist, connected to scientific tools and databases, at all of them.</p>
+      <p>In October 2026 it reported on six partnerships. At Divergence Labs, Claude largely on its own produced about <strong>35,000</strong> antibody designs in roughly a month for a food-allergy drug. At BigHat Biosciences, its proposed changes, across about 1,010 lab-tested variants, yielded leads that bound more than 10x more tightly. At Generate Biomedicines, it helped redesign part of a CAR-T cell therapy to be about 70% shorter and more effective in lab tests. At Enveda, it reviewed manufacturing paperwork, caught all 11 issues human reviewers had found plus 7 they missed, and cut review time by <strong>89%</strong>. Bristol Myers Squibb is using it to plan clinical trials.</p>
+      <p>It runs its own programs too. Working inside Claude Science, Anthropic's research workbench, an internal model generated 318,484 protein designs against scorpion toxins over 64 hours; 17 of the 211 that were lab-tested bound their targets. And Anthropic acquired Mithril Medicine, a one-person company that used Claude to coordinate experiments across 11 outside labs on a rare muscular dystrophy. Anthropic says that drug could enter human trials as soon as late 2028.</p>
+      <p>By Anthropic's own account, nearly all of this is still preclinical, and the numbers are company and partner reports.</p>
+
+      <dl class="rx-card">
+        <div><dt>Model</dt><dd>General frontier LLM plus tools</dd></div>
+        <div><dt>Makes</dt><dd>Whatever the step needs: designs, analyses, documents, trial plans</dd></div>
+        <div><dt>Business</dt><dd>Sells model access; a few in-house programs</dd></div>
+        <div><dt>Open?</dt><dd>No; free credits for scientists</dd></div>
+        <div><dt>Furthest stage</dt><dd>Preclinical (mouse studies)</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== 6. insilico ===== -->
+    <section class="rx-sec" id="insilico" data-scene="ins" data-label="Insilico Medicine">
+      <p class="rx-kicker">Recipe 6 · AI-native drugmaker</p>
+      <h2 class="rx-h2">The Whole Bakery</h2>
+      <p class="rx-co co-ins">Insilico Medicine · Cambridge, Mass. · listed in Hong Kong</p>
+      <div class="rx-meter" data-stage="5"></div>
+      <p class="rx-note">AI picked the target and drew the molecule. It's the furthest along of anyone here, in a Phase III trial.</p>
+      <a class="rx-btn" href="https://clinicaltrials.gov/study/NCT07687459" target="_blank" rel="noopener">See the trial record</a>
+
+      <p>Insilico does the whole thing itself: its own models to find targets, its own generative chemistry to design molecules, and its own clinical trials to test them.</p>
+      <p>Its lead drug, rentosertib, is the clearest test yet of whether the AI recipe works in people. Insilico's models flagged a protein called TNIK as a driver of idiopathic pulmonary fibrosis, a deadly scarring of the lungs; the trial's lead investigator noted that TNIK had never been linked to fibrosis before. Its generative chemistry then designed a molecule to block it. In a 71-patient Phase IIa study published in <em>Nature Medicine</em> in 2025, patients showed a dose-dependent trend toward better lung function.</p>
+      <p>In September 2026 the first patient was dosed in GENESIS-IPF-3, a 52-week Phase III trial expected to enroll <strong>320 patients</strong> across 47 centers in China. Primary completion is estimated for October 2029. Even if it succeeds, the lead investigator expects three to four years from the start of Phase III to approval.</p>
+      <p>Insilico also shows what the business can look like: about $106 million in revenue in the first half of 2026, mostly from licensing deals with drugmakers including Eli Lilly, and its first profitable half-year since listing.</p>
+
+      <dl class="rx-card">
+        <div><dt>Model</dt><dd>Many in-house models, target to molecule</dd></div>
+        <div><dt>Makes</dt><dd>Small-molecule drugs</dd></div>
+        <div><dt>Business</dt><dd>Own pipeline plus out-licensing</dd></div>
+        <div><dt>Open?</dt><dd>Mostly closed; publishes papers</dd></div>
+        <div><dt>Furthest stage</dt><dd>Phase III</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== leftovers ===== -->
+    <section class="rx-sec" id="leftovers" data-scene="left" data-label="Leftovers">
+      <p class="rx-kicker">Leftovers</p>
+      <h2 class="rx-h2">So, which recipe wins?</h2>
+      <p>None of them, yet. No drug from these five companies has been approved, and only one has reached a late-stage human trial. But where each one puts its models says a lot about where it thinks the real bottleneck is.</p>
+
+      <figure class="rx-fig">
+        <figcaption class="rx-fig-cap">How specialized is the model?</figcaption>
+        <div class="rx-spectrum" id="rx-spectrum">
+          <div class="rx-spectrum-line"></div>
+        </div>
+        <div class="rx-spectrum-ends"><span>Built for one job</span><span>General purpose</span></div>
+      </figure>
+
+      <figure class="rx-fig">
+        <figcaption class="rx-fig-cap">Where each recipe uses models</figcaption>
+        <div class="rx-matrix-wrap"><table class="rx-matrix" id="rx-matrix"></table></div>
+      </figure>
+
+      <ul class="rx-takeaways">
+        <li><strong>Specialists go deep on the molecule.</strong> Isomorphic and Chai build models that are extraordinarily good at steps 2 through 4, designing something that binds. Their reported accuracy and hit rates are far beyond what blind screening delivers.</li>
+        <li><strong>The generalist goes wide.</strong> Anthropic is betting that a model that can read, plan and use tools can speed up the whole process, including the unglamorous work of manufacturing records, filings and trial plans.</li>
+        <li><strong>Binding is no longer the hard part.</strong> Outside reviewers of Anthropic's scorpion-toxin work made this point: tight binders are now quick to get, but turning them into safe, affordable drugs is not. That's the stretch through Phase II where most drugs die, and where no model here has a track record yet.</li>
+        <li><strong>Four ways to make money.</strong> Own the drugs (Isomorphic, Insilico), rent out the kitchen (Chai), give it away (Biohub), or sell the model and run a few programs (Anthropic).</li>
+        <li><strong>They're more connected than competitive.</strong> Isomorphic is a founding member of Biohub's data initiative. Lilly offers Chai's models to other biotechs through its TuneLab service. Generate Biomedicines builds its own models and uses Claude. The bigger race may be between this whole approach and the classic recipe.</li>
+      </ul>
+      <p>The real test comes over the next few years, as these molecules reach patients. The one to watch first is GENESIS-IPF-3, whose main results are expected around the end of the decade.</p>
+
+      <h3 class="rx-h3">My methods</h3>
+      <p class="rx-small">I picked five organizations that were among the most visible in AI drug discovery in 2026 and that take clearly different approaches. Facts come from company announcements, preprints, ClinicalTrials.gov and BIO's 2011–2020 clinical success-rate study, and are current as of December 17, 2026. Most performance figures here (hit rates, benchmark accuracy, time saved) are reported by the companies themselves and have not been independently replicated; preprints are flagged. "Furthest stage" means the most advanced program each organization has disclosed for itself, not its partners' programs. Illustrations are diagrams, not data, except the antibody grid, which shows Chai-2's roughly 16% hit rate as 3 of 20. The format is borrowed from The Pudding's <a href="https://pudding.cool/2018/05/cookies/" target="_blank" rel="noopener">Baking the Most Average Chocolate Chip Cookie</a>.</p>
+
+      <h3 class="rx-h3">Sources</h3>
+      <ul class="rx-sources">
+        <li><a href="https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020" target="_blank" rel="noopener">BIO, Clinical Development Success Rates 2011–2020</a></li>
+        <li><a href="https://doi.org/10.1016/j.jhealeco.2016.01.012" target="_blank" rel="noopener">DiMasi et al., Innovation in the pharmaceutical industry (2016)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7054832/" target="_blank" rel="noopener">Wouters et al., Estimated R&amp;D investment to bring a new medicine to market (2020)</a></li>
+        <li><a href="https://www.isomorphiclabs.com/articles/the-isomorphic-labs-drug-design-engine-unlocks-a-new-frontier" target="_blank" rel="noopener">Isomorphic Labs, The Drug Design Engine (Feb 2026)</a></li>
+        <li><a href="https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round" target="_blank" rel="noopener">Isomorphic Labs, Series C (Nov 2026)</a> and <a href="https://www.isomorphiclabs.com/partnerships" target="_blank" rel="noopener">partnerships</a></li>
+        <li><a href="https://lifesciencedaily.news/isomorphic-labs-clinical-trial-timeline-series-c/" target="_blank" rel="noopener">Life Science Daily, Isomorphic's clinical trial timeline</a></li>
+        <li><a href="https://www.biorxiv.org/content/10.1101/2025.07.05.663018" target="_blank" rel="noopener">Chai Discovery, Zero-shot antibody design in a 24-well plate (preprint)</a></li>
+        <li><a href="https://www.chaidiscovery.com/news" target="_blank" rel="noopener">Chai Discovery, news and partnership announcements</a></li>
+        <li><a href="https://biohub.org/news/virtual-biology-initiative/" target="_blank" rel="noopener">Biohub, Virtual Biology Initiative (Apr 2026)</a></li>
+        <li><a href="https://www.genengnews.com/topics/artificial-intelligence/biohub-releases-protein-biology-world-model-to-address-disease/" target="_blank" rel="noopener">GEN, Biohub releases protein biology world model</a></li>
+        <li><a href="https://www.isomorphiclabs.com/articles/isomorphic-labs-joins-the-virtual-biology-initiative" target="_blank" rel="noopener">Isomorphic Labs joins the Virtual Biology Initiative (Oct 2026)</a></li>
+        <li><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic, Early progress on accelerating drug development with Claude (Oct 2026)</a></li>
+        <li><a href="https://www.anthropic.com/research/claude-scorpion-toxin-binder-design" target="_blank" rel="noopener">Anthropic, How Claude designed protein binders against scorpion neurotoxins</a></li>
+        <li><a href="https://www.prnewswire.com/news-releases/insilico-medicine-doses-first-patient-in-genesis-ipf-3-the-worlds-first-phase-iii-trial-of-a-generative-ai-driven-innovative-drug-302873749.html" target="_blank" rel="noopener">Insilico Medicine, first patient dosed in GENESIS-IPF-3 (Sept 2026)</a></li>
+        <li><a href="https://clinicaltrials.gov/study/NCT07687459" target="_blank" rel="noopener">ClinicalTrials.gov, NCT07687459</a></li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer class="rx-foot">
+  <a href="/work.html">← Work</a>
+</footer>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function fill(name) { return document.querySelector('[data-fill="' + name + '"]'); }
+
+  /* ---- a tiny seeded random, so the art is the same on every visit ---- */
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  /* ================= data ================= */
+  var STAGES = ['Discovery', 'Preclinical', 'Phase I', 'Phase II', 'Phase III', 'Approved'];
+
+  var CO = [
+    { id: 'iso',  name: 'Isomorphic', full: 'Isomorphic Labs', style: 'Specialist engine, small molecules', spec: 18, steps: [2, 3, 4] },
+    { id: 'chai', name: 'Chai',       full: 'Chai Discovery',  style: 'Specialist, antibodies', spec: 8, steps: [2, 3, 4] },
+    { id: 'bio',  name: 'Biohub',     full: 'Biohub',          style: 'Open biology foundation models', spec: 40, steps: [1, 2] },
+    { id: 'ins',  name: 'Insilico',   full: 'Insilico Medicine', style: 'Stack of in-house models + own trials', spec: 58, steps: [1, 2, 3, 4, 5, 6] },
+    { id: 'anth', name: 'Anthropic',  full: 'Anthropic',       style: 'General frontier model + tools', spec: 92, steps: [1, 2, 3, 4, 5, 6] }
+  ];
+  /* where each company's models show up, by step (from the sources below the story) */
+  var WHO = {
+    1: ['bio', 'anth', 'ins'],
+    2: ['iso', 'chai', 'bio', 'anth', 'ins'],
+    3: ['iso', 'chai', 'ins'],
+    4: ['iso', 'chai', 'anth', 'ins'],
+    5: ['anth', 'ins'],
+    6: ['anth', 'ins']
+  };
+  CO.forEach(function (c) { c.steps = []; });
+  Object.keys(WHO).forEach(function (s) {
+    WHO[s].forEach(function (id) { CO.filter(function (c) { return c.id === id; })[0].steps.push(+s); });
+  });
+
+  var STEPS = [
+    { t: 'Pick a target', d: 'Find a protein or gene that drives the disease. Usually this comes from years of academic biology, and a wrong pick dooms everything after it.' },
+    { t: 'Find a hit', d: 'Screen a library of compounds, often hundreds of thousands, with robots and assays, looking for anything that sticks to the target.' },
+    { t: 'Hit to lead', d: 'Chemists make variations of the best hits to find a lead: something potent and selective enough to be worth months of polishing.' },
+    { t: 'Optimize the lead', d: 'Round after round of design, make, test: tune for potency, safety, how long it lasts in the body, and whether it can be manufactured.' },
+    { t: 'Preclinical and filings', d: 'Lab and animal studies check safety. Manufacturing records and a regulatory application are needed before the first human dose.' },
+    { t: 'Clinical trials', d: 'Phase I tests safety, Phase II whether it works, Phase III confirms it in hundreds or thousands of patients. Then regulators review. On average 10.5 years, and 7.9% make it.' }
+  ];
+
+  var COUNTERS = {
+    intro:   [{ v: 7.9, dec: 1, suf: '%', l: 'of drugs entering human trials get approved' }, { v: 10.5, dec: 1, suf: ' yrs', l: 'from first human dose to approval, on average' }, { pre: '$', v: 2.6, dec: 1, suf: 'B', l: 'estimated cost per approved drug (contested)' }],
+    classic: [{ v: 6, l: 'steps from target to pharmacy' }, { v: 28.9, dec: 1, suf: '%', l: 'of Phase II candidates move on' }, { pre: '$', v: 985, suf: 'M', l: 'a lower, median estimate per drug (2020 study)' }],
+    iso:     [{ pre: '$', v: 5, suf: 'B', l: 'Series C, November 2026' }, { v: 2, suf: '×+', l: 'AlphaFold 3 accuracy on a hard protein–ligand test' }, { v: 0, l: 'human trials announced, as of December 2026' }],
+    chai:    [{ v: 52, l: 'targets with no known antibody' }, { v: 50, suf: '%', l: 'got a binder from ≤20 designs, in one round' }, { v: 8, l: 'big drugmaker partners signed in 2026' }],
+    bio:     [{ pre: '$', v: 500, suf: 'M', l: 'Virtual Biology Initiative, over 5 years' }, { v: 2.8, dec: 1, suf: 'B', l: 'protein sequences behind ESMC' }, { txt: '36–88%', l: 'lab hit rates for designed mini-binders' }],
+    anth:    [{ v: 6, l: 'drug-development partners' }, { v: 35000, l: 'antibody designs in about a month' }, { v: 89, suf: '%', l: 'less human review time on manufacturing documents' }],
+    ins:     [{ txt: 'Phase III', l: 'GENESIS-IPF-3, first patient dosed Sept 2026' }, { v: 320, l: 'patients across 47 centers in China' }, { txt: '2029', l: 'estimated primary completion' }],
+    left:    [{ v: 5, l: 'companies, five different recipes' }, { v: 1, l: 'drug in a late-stage human trial' }, { v: 0, l: 'approved drugs from these five so far' }]
+  };
+
+  /* ================= scene art ================= */
+  // intro: grain on the bench + a mini well plate
+  (function () {
+    var g = fill('grain');
+    for (var i = 0; i < 14; i++) el('path', { d: 'M0 ' + (30 + i * 56 + rnd() * 20) + ' C200 ' + (20 + i * 56 + rnd() * 40) + ' 400 ' + (40 + i * 56 + rnd() * 40) + ' 600 ' + (30 + i * 56 + rnd() * 20), 'class': 'k-grain-line' }, g);
+    var w = fill('mini-wells');
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) el('circle', { cx: 24 + c * 28.5, cy: 22 + r * 28, r: 9, 'class': rnd() < 0.25 ? 'k-well-hit' : 'k-well' }, w);
+  })();
+  // classic: a 12 x 6 plate, a few hits
+  (function () {
+    var g = fill('wells');
+    for (var r = 0; r < 6; r++) for (var c = 0; c < 12; c++) {
+      var hit = (r === 2 && c === 7) || (r === 4 && c === 2) || (r === 1 && c === 10);
+      el('circle', { cx: 126 + c * 31.6, cy: 140 + r * 27, r: 10.5, 'class': hit ? 'k-well-hit' : 'k-well' }, g);
+    }
+  })();
+  // isomorphic: faint computational grid
+  (function () {
+    var g = fill('gridlines');
+    for (var x = 0; x <= 600; x += 40) el('line', { x1: x, y1: 0, x2: x, y2: 800, 'class': 'k-gridline' }, g);
+    for (var y = 0; y <= 800; y += 40) el('line', { x1: 0, y1: y, x2: 600, y2: y, 'class': 'k-gridline' }, g);
+  })();
+  // chai: 20 antibodies, 3 bind (about 16%)
+  (function () {
+    var g = fill('antibodies');
+    var hits = { 3: 1, 9: 1, 16: 1 };
+    for (var i = 0; i < 20; i++) {
+      var col = i % 5, row = Math.floor(i / 5);
+      var a = el('g', { transform: 'translate(' + (140 + col * 80) + ' ' + (210 + row * 88) + ')', 'class': hits[i] ? 'ab ab-hit' : 'ab' }, g);
+      el('path', { d: 'M0 26 L0 0 M0 0 L-15 -18 M0 0 L15 -18', 'class': hits[i] ? 'k-ab-hit' : 'k-ab' }, a);
+      if (hits[i]) el('circle', { cx: 0, cy: -27, r: 9, 'class': 'k-antigen' }, a);
+    }
+  })();
+  // biohub: rows of amino-acid letters
+  (function () {
+    var g = fill('sequences'), AA = 'ACDEFGHIKLMNPQRSTVWY';
+    for (var r = 0; r < 8; r++) {
+      var s = '';
+      for (var i = 0; i < 22; i++) s += AA.charAt(Math.floor(rnd() * 20));
+      var t = el('text', { x: 300, y: 120 + r * 28, 'text-anchor': 'middle', 'class': 'k-seq', style: 'opacity:' + (0.35 + r * 0.08).toFixed(2) }, g);
+      t.textContent = s;
+    }
+  })();
+  // anthropic: six spokes, one per step
+  (function () {
+    var g = fill('spokes'), labels = ['Target', 'Design', 'Optimize', 'Make', 'File', 'Trial'];
+    for (var i = 0; i < 6; i++) {
+      var ang = (-90 + i * 60) * Math.PI / 180, x = 300 + Math.cos(ang) * 200, y = 340 + Math.sin(ang) * 200;
+      el('line', { x1: 300, y1: 340, x2: x, y2: y, 'class': 'k-spoke' }, g);
+      el('line', { x1: 300, y1: 340, x2: x, y2: y, 'class': 'k-pulse', style: 'animation-delay:' + (i * 0.4) + 's' }, g);
+      el('circle', { cx: x, cy: y, r: 40, 'class': 'k-node' }, g);
+      var t = el('text', { x: x, y: y + 6, 'text-anchor': 'middle', 'class': 'k-node-t' }, g);
+      t.textContent = labels[i];
+    }
+  })();
+  // insilico: trial track
+  (function () {
+    var g = fill('stations');
+    STAGES.forEach(function (s, i) {
+      var y = 168 + i * 68, done = i <= 4;
+      el('circle', { cx: 210, cy: y, r: 13, 'class': done ? 'k-st-done' : 'k-st-todo' }, g);
+      var t = el('text', { x: 246, y: y + 7, 'class': i === 4 ? 'k-st-t k-st-now' : 'k-st-t' }, g);
+      t.textContent = s;
+    });
+    var cap = el('g', { transform: 'translate(146 440)', 'class': 'k-capsule' }, g);
+    el('rect', { x: -32, y: -14, width: 34, height: 28, rx: 14, 'class': 'k-cap-a' }, cap);
+    el('rect', { x: -4, y: -14, width: 36, height: 28, rx: 14, 'class': 'k-cap-c' }, cap);
+    el('rect', { x: -4, y: -14, width: 12, height: 28, 'class': 'k-cap-c' }, cap);
+  })();
+  // leftovers: six cookies on a plate
+  (function () {
+    var g = fill('cookies');
+    var items = [{ id: 'classic', n: 'Classic', x: 300, y: 350 }];
+    ['iso', 'chai', 'bio', 'anth', 'ins'].forEach(function (id, i) {
+      var ang = (-90 + i * 72) * Math.PI / 180;
+      items.push({ id: id, n: CO.filter(function (c) { return c.id === id; })[0].name, x: 300 + Math.cos(ang) * 124, y: 350 + Math.sin(ang) * 124 });
+    });
+    items.forEach(function (it) {
+      var c = el('g', { transform: 'translate(' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ')' }, g);
+      el('circle', { r: 56, 'class': 'k-cookie k-c-' + it.id }, c);
+      for (var j = 0; j < 5; j++) el('circle', { cx: (rnd() - 0.5) * 64, cy: -8 - rnd() * 34, r: 4 + rnd() * 2, 'class': 'k-chip' }, c);
+      var t = el('text', { y: 30, 'text-anchor': 'middle', 'class': 'k-cookie-t' }, c);
+      t.textContent = it.n;
+    });
+  })();
+
+  /* ================= meters ================= */
+  document.querySelectorAll('.rx-meter').forEach(function (m) {
+    var stage = +m.getAttribute('data-stage');
+    m.setAttribute('role', 'img');
+    m.setAttribute('aria-label', 'Furthest stage reached: ' + STAGES[stage - 1]);
+    var head = document.createElement('span'); head.className = 'rx-meter-lbl';
+    head.textContent = 'Furthest stage: ' + STAGES[stage - 1]; m.appendChild(head);
+    var bar = document.createElement('span'); bar.className = 'rx-meter-bar';
+    STAGES.forEach(function (s, i) {
+      var seg = document.createElement('span');
+      seg.className = 'rx-meter-seg' + (i < stage ? ' on' : '');
+      seg.title = s; bar.appendChild(seg);
+    });
+    m.appendChild(bar);
+  });
+
+  /* ================= step carousel ================= */
+  var card = document.getElementById('rx-steps-card'), dots = document.getElementById('rx-dots'), cur = 0;
+  STEPS.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.className = 'rx-steps-dot'; b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + s.t);
+    b.addEventListener('click', function () { show(i); });
+    dots.appendChild(b);
+  });
+  function show(i) {
+    cur = (i + STEPS.length) % STEPS.length;
+    var s = STEPS[cur], n = cur + 1;
+    card.innerHTML = '';
+    var k = document.createElement('p'); k.className = 'rx-steps-k'; k.textContent = 'Step ' + n; card.appendChild(k);
+    var h = document.createElement('p'); h.className = 'rx-steps-h'; h.textContent = s.t; card.appendChild(h);
+    var p = document.createElement('p'); p.className = 'rx-steps-d'; p.textContent = s.d; card.appendChild(p);
+    var w = document.createElement('p'); w.className = 'rx-steps-who';
+    var lab = document.createElement('span'); lab.className = 'rx-steps-wlbl'; lab.textContent = 'Using models here:'; w.appendChild(lab);
+    WHO[n].forEach(function (id) {
+      var c = CO.filter(function (x) { return x.id === id; })[0];
+      var chip = document.createElement('span'); chip.className = 'rx-chip rx-chip-' + id; chip.textContent = c.name; w.appendChild(chip);
+    });
+    card.appendChild(w);
+    Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j === cur); d.setAttribute('aria-current', j === cur ? 'step' : 'false'); });
+    if (!reduceMotion) { card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip'); }
+  }
+  document.getElementById('rx-prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('rx-next').addEventListener('click', function () { show(cur + 1); });
+  show(0);
+
+  /* ================= leftovers: spectrum + matrix ================= */
+  (function () {
+    var sp = document.getElementById('rx-spectrum');
+    CO.forEach(function (c, i) {
+      var d = document.createElement('div');
+      d.className = 'rx-spot rx-spot-' + c.id + (i % 2 ? ' below' : '');
+      d.style.left = c.spec + '%';
+      d.innerHTML = '<span class="rx-spot-dot"></span><span class="rx-spot-name"></span>';
+      d.querySelector('.rx-spot-name').textContent = c.name;
+      d.title = c.style;
+      sp.appendChild(d);
+    });
+    var t = document.getElementById('rx-matrix');
+    var head = '<thead><tr><th scope="col"><span class="sr">Company</span></th>';
+    STEPS.forEach(function (s, i) { head += '<th scope="col"><span class="rx-mx-n">' + (i + 1) + '</span><span class="rx-mx-t">' + s.t + '</span></th>'; });
+    t.innerHTML = head + '</tr></thead>';
+    var body = document.createElement('tbody');
+    CO.forEach(function (c) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th'); th.scope = 'row'; th.className = 'rx-mx-co co-' + c.id; th.textContent = c.full; tr.appendChild(th);
+      for (var s = 1; s <= 6; s++) {
+        var td = document.createElement('td');
+        if (c.steps.indexOf(s) > -1) { td.innerHTML = '<span class="rx-mx-dot rx-mx-' + c.id + '"></span><span class="sr">yes</span>'; }
+        else { td.innerHTML = '<span class="sr">no</span>'; }
+        tr.appendChild(td);
+      }
+      body.appendChild(tr);
+    });
+    t.appendChild(body);
+  })();
+
+  /* ================= counters ================= */
+  var counterBox = document.getElementById('rx-counters'), counterScene = null, raf = null;
+  function fmt(c, v) {
+    var n = c.dec ? v.toFixed(c.dec) : Math.round(v).toLocaleString('en-US');
+    return (c.pre || '') + n + (c.suf || '');
+  }
+  function setCounters(scene) {
+    if (scene === counterScene) return;
+    counterScene = scene;
+    var list = COUNTERS[scene] || [];
+    counterBox.innerHTML = '';
+    var nums = [];
+    list.forEach(function (c) {
+      var row = document.createElement('div'); row.className = 'rx-count';
+      var big = document.createElement('span'); big.className = 'rx-count-n';
+      big.textContent = c.txt || fmt(c, reduceMotion ? c.v : 0);
+      var lbl = document.createElement('span'); lbl.className = 'rx-count-l'; lbl.textContent = c.l;
+      row.appendChild(big); row.appendChild(lbl); counterBox.appendChild(row);
+      if (!c.txt) nums.push({ c: c, el: big });
+    });
+    if (reduceMotion) return;
+    cancelAnimationFrame(raf);
+    var t0 = performance.now();
+    (function tick(now) {
+      var p = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - p, 3);
+      nums.forEach(function (n) { n.el.textContent = fmt(n.c, n.c.v * e); });
+      if (p < 1) raf = requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  /* ================= rail + scroll ================= */
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.rx-sec'));
+  var scenes = document.querySelectorAll('.rx-scene');
+  var rail = document.getElementById('rx-rail'), layout = document.getElementById('rx-layout');
+  secs.forEach(function (s) {
+    var b = document.createElement('a');
+    b.href = '#' + s.id; b.className = 'rx-rail-dot';
+    b.innerHTML = '<span class="rx-rail-lbl"></span>';
+    b.querySelector('.rx-rail-lbl').textContent = s.getAttribute('data-label');
+    rail.appendChild(b);
+  });
+  var railDots = rail.children, active = -1;
+  function update() {
+    var vh = window.innerHeight, idx = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < vh * 0.55) idx = i; });
+    var lr = layout.getBoundingClientRect();
+    rail.classList.toggle('show', lr.top < vh * 0.5 && lr.bottom > vh * 0.5);
+    if (idx === active) return;
+    active = idx;
+    var scene = secs[idx].getAttribute('data-scene');
+    scenes.forEach(function (sc) { sc.classList.toggle('on', sc.getAttribute('data-scene') === scene); });
+    Array.prototype.forEach.call(railDots, function (d, i) { d.classList.toggle('on', i === idx); d.classList.toggle('past', i < idx); });
+    setCounters(scene);
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
