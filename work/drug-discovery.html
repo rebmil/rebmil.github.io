@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/styles.css?v=20261217b">
+<link rel="stylesheet" href="/styles.css?v=20261217e">
 </head>
 <body class="rx">
 
@@ -17,9 +17,10 @@
   <a class="masthead-name" href="/">Rebecca G Miller</a>
   <nav class="masthead-nav">
     <a href="/about.html">About</a>
-    <a href="/work.html" class="active" aria-current="page">Work</a>
+    <a href="/work.html" class="active" aria-current="page">Deep Dives</a>
     <a href="/media.html">Brain Food</a>
   </nav>
+  <p class="asof">Current as of <time datetime="2026-12-17">17 December 2026</time> · <a href="/updates.html">What's changed</a></p>
 </header>
 
 <div class="rx-layout" id="rx-layout">
@@ -27,110 +28,19 @@
   <!-- ===== left: the sticky lab bench ===== -->
   <div class="rx-bench" id="rx-bench" aria-hidden="true">
 
-    <!-- intro: an overhead lab bench -->
-    <svg class="rx-scene on" data-scene="intro" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-      <rect class="k-bg-intro" width="600" height="800"/>
-      <g class="k-grain" data-fill="grain"></g>
-      <g transform="translate(372 96) rotate(9)">
-        <rect class="k-plate" x="0" y="0" width="190" height="128" rx="10"/>
-        <g data-fill="mini-wells"></g>
-      </g>
-      <circle class="k-dish-rim" cx="290" cy="350" r="168"/>
-      <circle class="k-dish-in" cx="290" cy="350" r="152"/>
-      <g class="spin-slow" style="transform-origin: 290px 350px">
-        <g transform="translate(225 300)"><polygon class="k-mol" points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11"/><polygon class="k-mol" points="38,-22 57,-11 57,11 38,22 19,11 19,-11"/><circle class="k-atom-a" cx="57" cy="-11" r="6"/><circle class="k-atom-b" cx="-19" cy="11" r="6"/></g>
-        <g transform="translate(320 400) rotate(30)"><polygon class="k-mol" points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10"/><circle class="k-atom-a" cx="17" cy="10" r="5"/><line class="k-bond" x1="17" y1="-10" x2="40" y2="-22"/><circle class="k-atom-c" cx="40" cy="-22" r="6"/></g>
-        <g transform="translate(345 300) rotate(-20)"><polygon class="k-mol" points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8"/><circle class="k-atom-b" cx="0" cy="-16" r="5"/></g>
-        <g transform="translate(230 410)"><polygon class="k-mol" points="0,-14 12,-7 12,7 0,14 -12,7 -12,-7"/></g>
-      </g>
-      <g transform="translate(150 596) rotate(-24)"><rect class="k-cap-a" x="0" y="0" width="34" height="30" rx="15"/><rect class="k-cap-b" x="30" y="0" width="34" height="30" rx="15"/><rect class="k-cap-b" x="30" y="0" width="12" height="30"/></g>
-      <g transform="translate(430 560) rotate(32)"><rect class="k-cap-a" x="0" y="0" width="34" height="30" rx="15"/><rect class="k-cap-c" x="30" y="0" width="34" height="30" rx="15"/><rect class="k-cap-c" x="30" y="0" width="12" height="30"/></g>
-      <circle class="k-tab" cx="470" cy="660" r="20"/><line class="k-tab-line" x1="452" y1="660" x2="488" y2="660"/>
-      <circle class="k-tab" cx="80" cy="200" r="16"/><line class="k-tab-line" x1="66" y1="200" x2="94" y2="200"/>
-      <g transform="translate(44 470) rotate(-58)"><rect class="k-pipette" x="0" y="0" width="200" height="16" rx="8"/><rect class="k-pipette-tip" x="196" y="4" width="56" height="8" rx="4"/></g>
+    <!-- shared gradients and shadows; every color comes from a class in styles.css -->
+    <svg class="rx-defs" width="0" height="0" focusable="false">
+      <defs id="rx-defs"></defs>
     </svg>
 
-    <!-- classic: screen a library, funnel down to one drug -->
-    <svg class="rx-scene" data-scene="classic" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-      <rect class="k-bg-classic" width="600" height="800"/>
-      <text class="k-lbl" x="300" y="96" text-anchor="middle">screen hundreds of thousands of compounds…</text>
-      <rect class="k-plate" x="94" y="114" width="412" height="186" rx="14"/>
-      <g data-fill="wells"></g>
-      <path class="k-funnel" d="M140 330 L460 330 L336 466 L336 520 L264 520 L264 466 Z"/>
-      <g class="drops">
-        <circle class="k-drop d1" cx="300" cy="350" r="9"/>
-        <circle class="k-drop d2" cx="300" cy="350" r="9"/>
-        <circle class="k-drop d3" cx="300" cy="350" r="9"/>
-      </g>
-      <g transform="translate(254 540)"><rect class="k-cap-a" x="0" y="0" width="52" height="40" rx="20"/><rect class="k-cap-b" x="46" y="0" width="52" height="40" rx="20"/><rect class="k-cap-b" x="46" y="0" width="14" height="40"/></g>
-      <text class="k-lbl" x="300" y="612" text-anchor="middle">…to find one medicine</text>
-    </svg>
-
-    <!-- isomorphic: a molecule docking into a protein pocket -->
-    <svg class="rx-scene" data-scene="iso" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-      <rect class="k-bg-iso" width="600" height="800"/>
-      <g data-fill="gridlines"></g>
-      <path class="k-protein" d="M140 430 C108 334 160 248 246 238 C272 235 280 282 300 284 C320 286 328 235 354 238 C440 248 494 330 462 424 C444 496 384 556 300 556 C214 556 158 500 140 430 Z"/>
-      <path class="k-protein-in" d="M178 428 C160 356 196 292 248 286 C270 300 284 318 300 318 C316 318 330 300 352 286 C406 292 440 356 424 428 C408 486 360 522 300 522 C240 522 192 486 178 428 Z"/>
-      <path class="k-helix" d="M196 400 q18 -26 36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
-      <path class="k-helix" d="M216 462 q18 -26 36 0 t36 0 t36 0 t36 0 t36 0"/>
-      <path class="k-pocket" d="M262 300 C276 318 324 318 338 300"/>
-      <g class="dock"><g transform="translate(300 190)">
-        <polygon class="k-lig" points="-20,-22 -1,-11 -1,11 -20,22 -39,11 -39,-11"/>
-        <polygon class="k-lig" points="18,-22 37,-11 37,11 18,22 -1,11 -1,-11"/>
-        <circle class="k-atom-a" cx="37" cy="-11" r="7"/><circle class="k-atom-c" cx="-39" cy="11" r="7"/>
-      </g></g>
-      <text class="k-lbl" x="300" y="122" text-anchor="middle">predict exactly how a molecule fits</text>
-    </svg>
-
-    <!-- chai: twenty designed antibodies, ~16% bind -->
-    <svg class="rx-scene" data-scene="chai" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-      <rect class="k-bg-chai" width="600" height="800"/>
-      <text class="k-lbl" x="300" y="128" text-anchor="middle">≤20 designs per target, tested once</text>
-      <g data-fill="antibodies"></g>
-      <text class="k-lbl" x="300" y="560" text-anchor="middle">about 1 in 6 designs bound its target</text>
-    </svg>
-
-    <!-- biohub: sequences in, structure out, open license -->
-    <svg class="rx-scene" data-scene="bio" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-      <rect class="k-bg-bio" width="600" height="800"/>
-      <g data-fill="sequences"></g>
-      <path class="k-arrow" d="M300 362 L300 398 M286 386 L300 400 L314 386"/>
-      <path class="k-ribbon" d="M120 450 C150 410 180 410 210 450 S270 490 300 450 S360 410 390 450 S450 490 480 450"/>
-      <path class="k-ribbon-b" d="M120 450 C150 410 180 410 210 450 S270 490 300 450 S360 410 390 450 S450 490 480 450"/>
-      <g transform="translate(300 540)">
-        <rect class="k-badge" x="-96" y="-24" width="192" height="48" rx="24"/>
-        <text class="k-badge-t" x="0" y="6" text-anchor="middle">MIT license · free</text>
-      </g>
-    </svg>
-
-    <!-- anthropic: one generalist model wired to every step -->
-    <svg class="rx-scene" data-scene="anth" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-      <rect class="k-bg-anth" width="600" height="800"/>
-      <g data-fill="spokes"></g>
-      <g transform="translate(300 340)">
-        <rect class="k-hub" x="-70" y="-46" width="140" height="92" rx="24"/>
-        <path class="k-hub" d="M-30 40 L-44 66 L-6 44 Z"/>
-        <circle class="k-dot t1" cx="-26" cy="0" r="8"/><circle class="k-dot t2" cx="0" cy="0" r="8"/><circle class="k-dot t3" cx="26" cy="0" r="8"/>
-      </g>
-    </svg>
-
-    <!-- insilico: a pill moving down the trial track -->
-    <svg class="rx-scene" data-scene="ins" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-      <rect class="k-bg-ins" width="600" height="800"/>
-      <line class="k-track" x1="210" y1="168" x2="210" y2="440"/>
-      <line class="k-track k-track-todo" x1="210" y1="440" x2="210" y2="508"/>
-      <g data-fill="stations"></g>
-      <circle class="k-ring" cx="210" cy="440" r="30"/>
-    </svg>
-
-    <!-- leftovers: a plate of six "cookies" -->
-    <svg class="rx-scene" data-scene="left" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-      <rect class="k-bg-left" width="600" height="800"/>
-      <circle class="k-plate-rim" cx="300" cy="350" r="214"/>
-      <circle class="k-plate-in" cx="300" cy="350" r="190"/>
-      <g data-fill="cookies"></g>
-    </svg>
+    <svg class="rx-scene on" data-scene="intro" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="intro"></g></svg>
+    <svg class="rx-scene" data-scene="classic" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="classic"></g></svg>
+    <svg class="rx-scene" data-scene="iso" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="iso"></g></svg>
+    <svg class="rx-scene" data-scene="chai" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="chai"></g></svg>
+    <svg class="rx-scene" data-scene="bio" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="bio"></g></svg>
+    <svg class="rx-scene" data-scene="anth" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="anth"></g></svg>
+    <svg class="rx-scene" data-scene="ins" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="ins"></g></svg>
+    <svg class="rx-scene" data-scene="left" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="left"></g></svg>
 
     <div class="rx-counters" id="rx-counters"></div>
   </div>
@@ -320,7 +230,7 @@
       <p>The real test comes over the next few years, as these molecules reach patients. The one to watch first is GENESIS-IPF-3, whose main results are expected around the end of the decade.</p>
 
       <h3 class="rx-h3">My methods</h3>
-      <p class="rx-small">I picked five organizations that were among the most visible in AI drug discovery in 2026 and that take clearly different approaches. Facts come from company announcements, preprints, ClinicalTrials.gov and BIO's 2011–2020 clinical success-rate study, and are current as of December 17, 2026. Most performance figures here (hit rates, benchmark accuracy, time saved) are reported by the companies themselves and have not been independently replicated; preprints are flagged. "Furthest stage" means the most advanced program each organization has disclosed for itself, not its partners' programs. Illustrations are diagrams, not data, except the antibody grid, which shows Chai-2's roughly 16% hit rate as 3 of 20. The format is borrowed from The Pudding's <a href="https://pudding.cool/2018/05/cookies/" target="_blank" rel="noopener">Baking the Most Average Chocolate Chip Cookie</a>.</p>
+      <p class="rx-small">I picked five organizations that were among the most visible in AI drug discovery in 2026 and that take clearly different approaches. Facts come from company announcements, preprints, ClinicalTrials.gov and BIO's 2011–2020 clinical success-rate study, and are current as of the date at the top of this page; a weekly check keeps them up to date (see <a href="/updates.html">what has changed</a>). Most performance figures here (hit rates, benchmark accuracy, time saved) are reported by the companies themselves and have not been independently replicated; preprints are flagged. "Furthest stage" means the most advanced program each organization has disclosed for itself, not its partners' programs. Illustrations are diagrams, not data, except the antibody grid, which shows Chai-2's roughly 16% hit rate as 3 of 20. The format is borrowed from The Pudding's <a href="https://pudding.cool/2018/05/cookies/" target="_blank" rel="noopener">Baking the Most Average Chocolate Chip Cookie</a>.</p>
 
       <h3 class="rx-h3">Sources</h3>
       <ul class="rx-sources">
@@ -346,7 +256,7 @@
 </div>
 
 <footer class="rx-foot">
-  <a href="/work.html">← Work</a>
+  <a href="/work.html">← Deep Dives</a>
 </footer>
 
 <script>
@@ -359,7 +269,6 @@
     if (parent) parent.appendChild(n);
     return n;
   }
-  function fill(name) { return document.querySelector('[data-fill="' + name + '"]'); }
 
   /* ---- a tiny seeded random, so the art is the same on every visit ---- */
   var seed = 7;
@@ -410,88 +319,234 @@
   };
 
   /* ================= scene art ================= */
-  // intro: grain on the bench + a mini well plate
+  // Rendered look: a light bench, glass, glossy shaded spheres and soft glows.
+  // Gradient stops get their colors from .st-* classes in styles.css.
+  var PALS = ['classic', 'iso', 'chai', 'bio', 'anth', 'ins', 'pearl', 'carbon'];
+  var BGS = ['intro', 'classic', 'iso', 'chai', 'bio', 'anth', 'ins', 'left'];
+  var STAGE_OF = { classic: 6, iso: 2, chai: 1, bio: 1, anth: 2, ins: 5 };
   (function () {
-    var g = fill('grain');
-    for (var i = 0; i < 14; i++) el('path', { d: 'M0 ' + (30 + i * 56 + rnd() * 20) + ' C200 ' + (20 + i * 56 + rnd() * 40) + ' 400 ' + (40 + i * 56 + rnd() * 40) + ' 600 ' + (30 + i * 56 + rnd() * 20), 'class': 'k-grain-line' }, g);
-    var w = fill('mini-wells');
-    for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) el('circle', { cx: 24 + c * 28.5, cy: 22 + r * 28, r: 9, 'class': rnd() < 0.25 ? 'k-well-hit' : 'k-well' }, w);
+    var d = document.getElementById('rx-defs');
+    function stop(gr, off, cls, op) { var s = el('stop', { offset: off, 'class': cls }, gr); if (op != null) s.setAttribute('stop-opacity', op); }
+    PALS.forEach(function (p) {
+      var r = el('radialGradient', { id: 'g-' + p, cx: '0.38', cy: '0.32', r: '0.75', fx: '0.3', fy: '0.24' }, d);
+      stop(r, '0', 'st-' + p + '-hi'); stop(r, '0.45', 'st-' + p + '-lit'); stop(r, '1', 'st-' + p + '-deep');
+      var l = el('linearGradient', { id: 'gl-' + p, x1: '0', y1: '0', x2: '0', y2: '1' }, d);
+      stop(l, '0', 'st-' + p + '-hi'); stop(l, '0.4', 'st-' + p + '-lit'); stop(l, '1', 'st-' + p + '-deep');
+      var w = el('radialGradient', { id: 'glow-' + p }, d);
+      stop(w, '0', 'st-' + p + '-lit', 0.42); stop(w, '1', 'st-' + p + '-lit', 0);
+    });
+    BGS.forEach(function (b) {
+      var r = el('radialGradient', { id: 'bg-' + b, cx: '0.5', cy: '0.42', r: '0.8' }, d);
+      stop(r, '0', 'st-white'); stop(r, '1', 'st-bg-' + b);
+    });
+    var gl = el('linearGradient', { id: 'g-glass', x1: '0', y1: '0', x2: '1', y2: '1' }, d);
+    stop(gl, '0', 'st-white', 0.9); stop(gl, '0.5', 'st-white', 0.35); stop(gl, '1', 'st-white', 0.65);
+    var tr = el('linearGradient', { id: 'g-track', gradientUnits: 'userSpaceOnUse', x1: '0', y1: '168', x2: '0', y2: '440' }, d);
+    stop(tr, '0', 'st-ins-lit'); stop(tr, '1', 'st-ins-deep');
+    var pat = el('pattern', { id: 'dotgrid', width: 40, height: 40, patternUnits: 'userSpaceOnUse' }, d);
+    el('circle', { cx: 20, cy: 20, r: 1.4, 'class': 'k-dotgrid' }, pat);
+    var f = el('filter', { id: 'f-soft', x: '-30%', y: '-30%', width: '160%', height: '170%' }, d);
+    el('feDropShadow', { dx: 0, dy: 8, stdDeviation: 10, 'class': 'k-flood' }, f);
   })();
-  // classic: a 12 x 6 plate, a few hits
+
+  function art(name) { return document.querySelector('[data-art="' + name + '"]'); }
+  function bg(g, s) {
+    el('rect', { width: 600, height: 800, fill: 'url(#bg-' + s + ')' }, g);
+    el('rect', { width: 600, height: 800, fill: 'url(#dotgrid)' }, g);
+  }
+  function lbl(g, x, y, t) { var n = el('text', { x: x, y: y, 'text-anchor': 'middle', 'class': 'k-lbl' }, g); n.textContent = t; return n; }
+  function glow(g, x, y, r, p) { el('circle', { cx: x, cy: y, r: r, fill: 'url(#glow-' + p + ')' }, g); }
+  function sphere(g, x, y, r, p, shadow) {
+    if (shadow) el('ellipse', { cx: x, cy: y + r * 0.98, rx: r * 0.85, ry: r * 0.2, 'class': 'k-shadow' }, g);
+    el('circle', { cx: x, cy: y, r: r, fill: 'url(#g-' + p + ')' }, g);
+    var sx = x - r * 0.32, sy = y - r * 0.4;
+    el('ellipse', { cx: sx, cy: sy, rx: r * 0.3, ry: r * 0.16, transform: 'rotate(-30 ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')', 'class': 'k-shine' }, g);
+  }
+  function molecule(g, atoms, bonds) {
+    bonds.forEach(function (b) { var a = atoms[b[0]], c = atoms[b[1]]; el('line', { x1: a[0], y1: a[1], x2: c[0], y2: c[1], 'class': 'k-bond' }, g); });
+    atoms.forEach(function (a) { sphere(g, a[0], a[1], a[2], a[3]); });
+  }
+  function capsule(g, x, y, len, w, rot, a, b) {
+    var c = el('g', { transform: 'translate(' + x + ' ' + y + ') rotate(' + rot + ')' }, g);
+    el('ellipse', { cx: 0, cy: w * 0.8, rx: len * 0.5, ry: w * 0.2, 'class': 'k-shadow' }, c);
+    el('rect', { x: -len / 2, y: -w / 2, width: len / 2 + w / 2, height: w, rx: w / 2, fill: 'url(#gl-' + a + ')' }, c);
+    el('rect', { x: -w / 2, y: -w / 2, width: len / 2 + w / 2, height: w, rx: w / 2, fill: 'url(#gl-' + b + ')' }, c);
+    el('rect', { x: -len / 2 + w * 0.45, y: -w * 0.3, width: len - w * 0.9, height: w * 0.14, rx: w * 0.07, 'class': 'k-shine' }, c);
+    return c;
+  }
+
+  // intro: an overhead bench with a glass dish of molecules
   (function () {
-    var g = fill('wells');
-    for (var r = 0; r < 6; r++) for (var c = 0; c < 12; c++) {
-      var hit = (r === 2 && c === 7) || (r === 4 && c === 2) || (r === 1 && c === 10);
-      el('circle', { cx: 126 + c * 31.6, cy: 140 + r * 27, r: 10.5, 'class': hit ? 'k-well-hit' : 'k-well' }, g);
+    var g = art('intro'); bg(g, 'intro');
+    var p = el('g', { transform: 'translate(372 92) rotate(9)' }, g);
+    el('rect', { x: 0, y: 10, width: 190, height: 128, rx: 12, 'class': 'k-slab-side' }, p);
+    el('rect', { x: 0, y: 0, width: 190, height: 128, rx: 12, 'class': 'k-slab' }, p);
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) {
+      var wx = 24 + c * 28.5, wy = 22 + r * 28;
+      if ((r === 1 && c === 2) || (r === 3 && c === 4)) sphere(p, wx, wy, 8, 'ins');
+      else el('circle', { cx: wx, cy: wy, r: 9, 'class': 'k-well' }, p);
     }
+    var dish = el('g', { 'class': 'k-lift' }, g);
+    el('circle', { cx: 290, cy: 352, r: 170, fill: 'url(#g-glass)', 'class': 'k-glass' }, dish);
+    el('circle', { cx: 290, cy: 352, r: 154, 'class': 'k-glass-in' }, g);
+    el('path', { d: 'M162 300 A140 140 0 0 1 238 222', 'class': 'k-specular' }, g);
+    var m = el('g', { 'class': 'spin-slow', style: 'transform-origin: 290px 352px' }, g);
+    molecule(m, [[232, 312, 18, 'carbon'], [270, 292, 13, 'iso'], [262, 344, 13, 'carbon'], [300, 324, 11, 'chai']], [[0, 1], [0, 2], [2, 3], [1, 3]]);
+    molecule(m, [[332, 404, 16, 'carbon'], [364, 382, 11, 'ins'], [324, 440, 10, 'iso']], [[0, 1], [0, 2]]);
+    molecule(m, [[350, 298, 12, 'bio'], [378, 320, 9, 'carbon']], [[0, 1]]);
+    sphere(m, 226, 412, 9, 'pearl');
+    capsule(g, 160, 600, 84, 32, -24, 'pearl', 'chai');
+    capsule(g, 456, 578, 84, 32, 32, 'pearl', 'iso');
+    sphere(g, 486, 664, 18, 'pearl', true);
+    sphere(g, 84, 204, 15, 'pearl', true);
   })();
-  // isomorphic: faint computational grid
+
+  // classic: screen a plate of compounds, funnel down to one medicine
   (function () {
-    var g = fill('gridlines');
-    for (var x = 0; x <= 600; x += 40) el('line', { x1: x, y1: 0, x2: x, y2: 800, 'class': 'k-gridline' }, g);
-    for (var y = 0; y <= 800; y += 40) el('line', { x1: 0, y1: y, x2: 600, y2: y, 'class': 'k-gridline' }, g);
+    var g = art('classic'); bg(g, 'classic');
+    lbl(g, 300, 92, 'screen hundreds of thousands of compounds…');
+    var slab = el('g', { 'class': 'k-lift' }, g);
+    el('rect', { x: 94, y: 128, width: 412, height: 186, rx: 16, 'class': 'k-slab-side' }, slab);
+    el('rect', { x: 94, y: 114, width: 412, height: 186, rx: 16, 'class': 'k-slab' }, slab);
+    for (var r = 0; r < 6; r++) for (var c = 0; c < 12; c++) {
+      var x = 126 + c * 31.6, y = 140 + r * 27;
+      var hit = (r === 2 && c === 7) || (r === 4 && c === 2) || (r === 1 && c === 10);
+      if (hit) { glow(g, x, y, 22, 'ins'); sphere(g, x, y, 10, 'ins'); }
+      else el('circle', { cx: x, cy: y, r: 10, 'class': 'k-well' }, g);
+    }
+    el('path', { d: 'M140 336 L460 336 L336 470 L336 520 L264 520 L264 470 Z', fill: 'url(#g-glass)', 'class': 'k-glass' }, g);
+    el('path', { d: 'M160 344 L262 458', 'class': 'k-specular' }, g);
+    for (var i = 1; i <= 3; i++) { var dg = el('g', { 'class': 'k-drop d' + i }, g); sphere(dg, 300, 352, 7, 'ins'); }
+    glow(g, 300, 560, 80, 'chai');
+    capsule(g, 300, 560, 104, 40, 0, 'pearl', 'chai');
+    lbl(g, 300, 626, '…to find one medicine');
   })();
-  // chai: 20 antibodies, 3 bind (about 16%)
+
+  // isomorphic: a molecule docking into a protein pocket
   (function () {
-    var g = fill('antibodies');
+    var g = art('iso'); bg(g, 'iso');
+    lbl(g, 300, 122, 'predict exactly how a molecule fits');
+    var P = 'M140 430 C108 334 160 248 246 238 C272 235 280 282 300 284 C320 286 328 235 354 238 C440 248 494 330 462 424 C444 496 384 556 300 556 C214 556 158 500 140 430 Z';
+    el('path', { d: P, 'class': 'k-protein' }, g);
+    for (var i = 0; i < 6; i++) {
+      var s = 1 - i * 0.12;
+      el('path', { d: P, 'class': 'k-contour', 'vector-effect': 'non-scaling-stroke', transform: 'translate(' + (300 * (1 - s)).toFixed(1) + ' ' + (410 * (1 - s)).toFixed(1) + ') scale(' + s.toFixed(2) + ')', style: 'opacity:' + (0.8 - i * 0.11).toFixed(2) }, g);
+    }
+    el('path', { d: 'M196 404 q18 -26 36 0 t36 0 t36 0 t36 0 t36 0 t36 0', 'class': 'k-helix' }, g);
+    el('path', { d: 'M216 466 q18 -26 36 0 t36 0 t36 0 t36 0 t36 0', 'class': 'k-helix' }, g);
+    glow(g, 300, 300, 80, 'iso');
+    el('path', { d: 'M262 300 C276 318 324 318 338 300', 'class': 'k-pocket' }, g);
+    var dock = el('g', { 'class': 'dock' }, g);
+    molecule(dock, [[282, 196, 15, 'iso'], [318, 196, 15, 'carbon'], [300, 164, 11, 'chai'], [342, 176, 9, 'ins'], [260, 216, 9, 'pearl']], [[0, 1], [0, 2], [1, 2], [1, 3], [0, 4]]);
+  })();
+
+  // chai: twenty designed antibodies, three bind (about 16%)
+  (function () {
+    var g = art('chai'); bg(g, 'chai');
+    lbl(g, 300, 128, '≤20 designs per target, tested once');
     var hits = { 3: 1, 9: 1, 16: 1 };
     for (var i = 0; i < 20; i++) {
-      var col = i % 5, row = Math.floor(i / 5);
-      var a = el('g', { transform: 'translate(' + (140 + col * 80) + ' ' + (210 + row * 88) + ')', 'class': hits[i] ? 'ab ab-hit' : 'ab' }, g);
-      el('path', { d: 'M0 26 L0 0 M0 0 L-15 -18 M0 0 L15 -18', 'class': hits[i] ? 'k-ab-hit' : 'k-ab' }, a);
-      if (hits[i]) el('circle', { cx: 0, cy: -27, r: 9, 'class': 'k-antigen' }, a);
+      var x = 140 + (i % 5) * 80, y = 214 + Math.floor(i / 5) * 88, hit = !!hits[i];
+      if (hit) glow(g, x, y, 56, 'chai');
+      el('rect', { x: x - 32, y: y - 40, width: 64, height: 78, rx: 12, 'class': hit ? 'k-tile k-tile-hit' : 'k-tile' }, g);
+      var a = el('g', { transform: 'translate(' + x + ' ' + y + ')', 'class': hit ? 'ab ab-hit' : 'ab' }, g);
+      el('path', { d: 'M0 26 L0 0 M0 0 L-15 -18 M0 0 L15 -18', 'class': hit ? 'k-ab k-ab-hit' : 'k-ab' }, a);
+      el('path', { d: 'M0 26 L0 0 M0 0 L-15 -18 M0 0 L15 -18', 'class': 'k-ab-shine' }, a);
+      if (hit) { var ag = el('g', { 'class': 'k-antigen' }, a); sphere(ag, 0, -28, 9, 'carbon'); }
     }
+    lbl(g, 300, 580, 'about 1 in 6 designs bound its target');
   })();
-  // biohub: rows of amino-acid letters
+
+  // biohub: sequences in, a twisted protein ribbon out, free to use
   (function () {
-    var g = fill('sequences'), AA = 'ACDEFGHIKLMNPQRSTVWY';
+    var g = art('bio'); bg(g, 'bio');
+    var AA = 'ACDEFGHIKLMNPQRSTVWY';
     for (var r = 0; r < 8; r++) {
       var s = '';
       for (var i = 0; i < 22; i++) s += AA.charAt(Math.floor(rnd() * 20));
-      var t = el('text', { x: 300, y: 120 + r * 28, 'text-anchor': 'middle', 'class': 'k-seq', style: 'opacity:' + (0.35 + r * 0.08).toFixed(2) }, g);
+      var t = el('text', { x: 300, y: 128 + r * 28, 'text-anchor': 'middle', 'class': 'k-seq', style: 'opacity:' + (0.35 + r * 0.08).toFixed(2) }, g);
       t.textContent = s;
     }
-  })();
-  // anthropic: six spokes, one per step
-  (function () {
-    var g = fill('spokes'), labels = ['Target', 'Design', 'Optimize', 'Make', 'File', 'Trial'];
-    for (var i = 0; i < 6; i++) {
-      var ang = (-90 + i * 60) * Math.PI / 180, x = 300 + Math.cos(ang) * 200, y = 340 + Math.sin(ang) * 200;
-      el('line', { x1: 300, y1: 340, x2: x, y2: y, 'class': 'k-spoke' }, g);
-      el('line', { x1: 300, y1: 340, x2: x, y2: y, 'class': 'k-pulse', style: 'animation-delay:' + (i * 0.4) + 's' }, g);
-      el('circle', { cx: x, cy: y, r: 40, 'class': 'k-node' }, g);
-      var t = el('text', { x: x, y: y + 6, 'text-anchor': 'middle', 'class': 'k-node-t' }, g);
-      t.textContent = labels[i];
+    var scan = el('g', { 'class': 'k-scan' }, g);
+    el('rect', { x: 96, y: 108, width: 408, height: 24, rx: 6, 'class': 'k-scanbar' }, scan);
+    el('line', { x1: 96, y1: 132, x2: 504, y2: 132, 'class': 'k-scanline' }, scan);
+    el('path', { d: 'M284 344 L300 358 L316 344 M284 362 L300 376 L316 362', 'class': 'k-chevron' }, g);
+    glow(g, 300, 452, 150, 'bio');
+    var rib = el('g', { 'class': 'k-rib-wipe' }, g), N = 96, K = Math.PI * 6;
+    for (var j = 0; j < N; j++) {
+      var t0 = j / N, t1 = (j + 1) / N;
+      var x0 = 120 + 360 * t0, x1 = 120 + 360 * t1;
+      var c0 = 452 + 26 * Math.sin(K * t0), c1 = 452 + 26 * Math.sin(K * t1);
+      var w0 = 20 * Math.cos(K * t0 + 0.9), w1 = 20 * Math.cos(K * t1 + 0.9);
+      el('polygon', {
+        points: [x0, c0 - w0 / 2, x1, c1 - w1 / 2, x1 + 0.6, c1 + w1 / 2, x0, c0 + w0 / 2].map(function (n) { return n.toFixed(1); }).join(' '),
+        'class': (w0 + w1) >= 0 ? 'k-rib-front' : 'k-rib-back'
+      }, rib);
     }
+    var b = el('g', { transform: 'translate(300 548)' }, g);
+    el('rect', { x: -104, y: -23, width: 208, height: 46, rx: 23, 'class': 'k-badge' }, b);
+    sphere(b, -80, 0, 7, 'bio');
+    var bt = el('text', { x: 10, y: 5, 'text-anchor': 'middle', 'class': 'k-badge-t' }, b); bt.textContent = 'MIT license · free';
   })();
-  // insilico: trial track
+
+  // anthropic: one generalist model wired to every step
   (function () {
-    var g = fill('stations');
+    var g = art('anth'); bg(g, 'anth');
+    el('circle', { cx: 300, cy: 340, r: 200, 'class': 'k-orbit' }, g);
+    el('circle', { cx: 300, cy: 340, r: 128, 'class': 'k-orbit k-orbit-2' }, g);
+    var labels = ['Target', 'Design', 'Optimize', 'Make', 'File', 'Trial'], pts = [];
+    for (var i = 0; i < 6; i++) {
+      var ang = (-90 + i * 60) * Math.PI / 180;
+      pts.push([300 + Math.cos(ang) * 200, 340 + Math.sin(ang) * 200]);
+      el('line', { x1: 300, y1: 340, x2: pts[i][0], y2: pts[i][1], 'class': 'k-spoke' }, g);
+      el('line', { x1: 300, y1: 340, x2: pts[i][0], y2: pts[i][1], 'class': 'k-pulse', style: 'animation-delay:' + (i * 0.4) + 's' }, g);
+    }
+    pts.forEach(function (p, i) {
+      el('rect', { x: p[0] - 46, y: p[1] - 18, width: 92, height: 36, rx: 18, 'class': 'k-node' }, g);
+      var t = el('text', { x: p[0], y: p[1] + 5, 'text-anchor': 'middle', 'class': 'k-node-t' }, g); t.textContent = labels[i];
+    });
+    glow(g, 300, 340, 120, 'anth');
+    sphere(g, 300, 340, 62, 'anth', true);
+    el('circle', { cx: 300, cy: 340, r: 72, 'class': 'k-hub-edge' }, g);
+    [-22, 0, 22].forEach(function (dx, i) { el('circle', { cx: 300 + dx, cy: 344, r: 7, 'class': 'k-type t' + (i + 1) }, g); });
+  })();
+
+  // insilico: a capsule on the trial track, at Phase III
+  (function () {
+    var g = art('ins'); bg(g, 'ins');
+    el('line', { x1: 210, y1: 168, x2: 210, y2: 508, 'class': 'k-track-base' }, g);
+    el('line', { x1: 210, y1: 168, x2: 210, y2: 440, 'class': 'k-track-glow' }, g);
+    el('line', { x1: 210, y1: 168, x2: 210, y2: 440, stroke: 'url(#g-track)', 'class': 'k-track' }, g);
+    glow(g, 210, 440, 60, 'ins');
     STAGES.forEach(function (s, i) {
-      var y = 168 + i * 68, done = i <= 4;
-      el('circle', { cx: 210, cy: y, r: 13, 'class': done ? 'k-st-done' : 'k-st-todo' }, g);
-      var t = el('text', { x: 246, y: y + 7, 'class': i === 4 ? 'k-st-t k-st-now' : 'k-st-t' }, g);
+      var y = 168 + i * 68;
+      if (i <= 4) sphere(g, 210, y, i === 4 ? 16 : 11, 'ins');
+      else el('circle', { cx: 210, cy: y, r: 11, 'class': 'k-st-todo' }, g);
+      var t = el('text', { x: 246, y: y + 7, 'class': 'k-st-t' + (i === 4 ? ' k-st-now' : i > 4 ? ' k-st-later' : '') }, g);
       t.textContent = s;
     });
-    var cap = el('g', { transform: 'translate(146 440)', 'class': 'k-capsule' }, g);
-    el('rect', { x: -32, y: -14, width: 34, height: 28, rx: 14, 'class': 'k-cap-a' }, cap);
-    el('rect', { x: -4, y: -14, width: 36, height: 28, rx: 14, 'class': 'k-cap-c' }, cap);
-    el('rect', { x: -4, y: -14, width: 12, height: 28, 'class': 'k-cap-c' }, cap);
+    el('circle', { cx: 210, cy: 440, r: 24, 'class': 'k-ring' }, g);
+    capsule(g, 140, 440, 64, 26, 0, 'pearl', 'ins');
   })();
-  // leftovers: six cookies on a plate
+
+  // leftovers: six glossy orbs, each ringed by how far it has gotten
   (function () {
-    var g = fill('cookies');
+    var g = art('left'); bg(g, 'left');
     var items = [{ id: 'classic', n: 'Classic', x: 300, y: 350 }];
     ['iso', 'chai', 'bio', 'anth', 'ins'].forEach(function (id, i) {
       var ang = (-90 + i * 72) * Math.PI / 180;
-      items.push({ id: id, n: CO.filter(function (c) { return c.id === id; })[0].name, x: 300 + Math.cos(ang) * 124, y: 350 + Math.sin(ang) * 124 });
+      items.push({ id: id, n: CO.filter(function (c) { return c.id === id; })[0].name, x: 300 + Math.cos(ang) * 150, y: 350 + Math.sin(ang) * 150 });
     });
+    items.slice(1).forEach(function (it) { el('line', { x1: 300, y1: 350, x2: it.x, y2: it.y, 'class': 'k-link' }, g); });
+    var C = 2 * Math.PI * 64;
     items.forEach(function (it) {
-      var c = el('g', { transform: 'translate(' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ')' }, g);
-      el('circle', { r: 56, 'class': 'k-cookie k-c-' + it.id }, c);
-      for (var j = 0; j < 5; j++) el('circle', { cx: (rnd() - 0.5) * 64, cy: -8 - rnd() * 34, r: 4 + rnd() * 2, 'class': 'k-chip' }, c);
-      var t = el('text', { y: 30, 'text-anchor': 'middle', 'class': 'k-cookie-t' }, c);
-      t.textContent = it.n;
+      var st = STAGE_OF[it.id];
+      glow(g, it.x, it.y, 86, it.id);
+      el('circle', { cx: it.x, cy: it.y, r: 64, 'class': 'k-stage-track' }, g);
+      el('circle', { cx: it.x, cy: it.y, r: 64, 'class': 'k-stage k-stage-' + it.id, 'stroke-dasharray': (C * st / 6).toFixed(1) + ' ' + C.toFixed(1), transform: 'rotate(-90 ' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ')' }, g);
+      sphere(g, it.x, it.y, 52, it.id === 'classic' ? 'classic' : it.id, true);
+      var t = el('text', { x: it.x, y: it.y + 2, 'text-anchor': 'middle', 'class': 'k-orb-t' }, g); t.textContent = it.n;
+      var s = el('text', { x: it.x, y: it.y + 19, 'text-anchor': 'middle', 'class': 'k-orb-s' }, g); s.textContent = STAGES[st - 1];
     });
   })();
 

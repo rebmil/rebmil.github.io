@@ -28,3 +28,9 @@ Every HTML file links the stylesheet as /styles.css — absolute path with a lea
 Defined in styles.css as CSS custom properties. Change colors there, never inline.
 
 The work log on index.html is a run log, not a card grid. Each entry carries a mono status field showing real state: Published, Drafting, Outlined, Data logged, unwritten. Honest gaps are the point — they read as a person with a pipeline and a standard. Never pad the log with filler entries to make it look fuller, and keep statuses accurate.
+
+Deep dives and the weekly updater
+
+The Work tab is labelled "Deep Dives" on the site; its URLs stay /work.html and /work/*.html so old links keep working.
+
+Each deep dive (work/*.html) carries a small "Current as of D Month YYYY" stamp (<p class="asof">) in its header, linked to /updates.html, the public update log. A scheduled agent checks the deep dives against open, reliable sources once a week, follows UPDATER.md, and opens a pull request for review; it never pushes to main. When you edit a deep dive by hand, keep the stamp and log entries honest: only move the date forward when the page was actually checked.
