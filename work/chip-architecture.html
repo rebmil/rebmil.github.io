@@ -90,7 +90,7 @@
       <figure class="tile" data-co="google">
         <div class="tile-img"><span class="render" data-render="google"></span></div>
         <span class="badge badge-no" aria-label="No">✕</span>
-        <figcaption><strong>Google Ironwood: rent only.</strong> Built for Google's own data centers with Broadcom, and rented out through Google Cloud.</figcaption>
+        <figcaption><strong>Google Ironwood: rent only, for now.</strong> Built for Google's own data centers with Broadcom and rented out through Google Cloud. Google has reportedly pitched TPUs for customers' own data centers, starting with Meta, but no sale is confirmed.</figcaption>
       </figure>
       <figure class="tile" data-co="amazon">
         <div class="tile-img"><span class="render" data-render="amazon"></span></div>
@@ -245,7 +245,7 @@
       <p class="buying-head">Who's buying</p>
       <p class="buying-n">~550,000 <span>Nvidia GPUs</span></p>
       <p>SpaceXAI is the clearest example of the buyer's bet: about 550,000 Nvidia GPUs in Colossus 2 in Memphis, per Musk's September 2026 count. They're networked as racks rather than as one memory domain, so this is a cluster size, not a scale-up number like the ones above. A custom chip with Broadcom has been reported, and Musk denies it.</p>
-      <p class="buying-src">Sources: <a href="https://opensourcetrades.com/2026/09/25/elon-musk-says-xais-colossus-2-could-more-than-double-nvidia-chip-count-by-year-end/" target="_blank" rel="noopener">Musk on Colossus 2 GPU counts</a> · <a href="https://www.techspot.com/news/115008-spacex-reportedly-designing-own-ai-chip-broadcom-but.html" target="_blank" rel="noopener">TechSpot on the Broadcom report</a> · <a href="https://en.wikipedia.org/wiki/SpaceXAI" target="_blank" rel="noopener">SpaceXAI</a></p>
+      <p class="buying-src">Sources: <a href="https://argosatlas.com/en/blog/xai-colossus-2/" target="_blank" rel="noopener">Musk on Colossus 2 GPU counts</a> · <a href="https://www.techspot.com/news/115008-spacex-reportedly-designing-own-ai-chip-broadcom-but.html" target="_blank" rel="noopener">TechSpot on the Broadcom report</a> · <a href="https://en.wikipedia.org/wiki/SpaceXAI" target="_blank" rel="noopener">SpaceXAI</a></p>
     </aside>
   </section>
 
@@ -262,7 +262,7 @@
     <ul class="takeaways">
       <li><strong>Nvidia</strong> sells the most complete system: chip, rack, switches and CUDA. Its lead is the software and the ecosystem more than any single spec.</li>
       <li><strong>AMD</strong> wins on memory per chip and bets on open standards (UALink, ROCm) to pull buyers away from Nvidia's closed stack.</li>
-      <li><strong>Google</strong> built the largest single machine. Optical switching lets thousands of TPUs act as one, a bet it has refined over seven generations.</li>
+      <li><strong>Google</strong> built the largest single machine. Optical switching, part of the TPU design since the fourth generation, lets thousands of TPUs act as one. Ironwood is the seventh generation.</li>
       <li><strong>Amazon</strong> competes on cost per token. Trainium3 is smaller per chip, but AWS doubles the chip count in its scale-up domain and controls the price.</li>
     </ul>
 
@@ -319,7 +319,7 @@
       spec: [['Memory', '192 GB HBM3e (8 stacks)'], ['Bandwidth', '7.37 TB/s'], ['Compute', '4.6 PFLOPS FP8'], ['Link', 'ICI, 1.2 TB/s'], ['Scale-up', '9,216 chips per pod'], ['Topology', '3D torus + optical switches'], ['Design partner', 'Broadcom']],
       next: 'Next: TPU 8t (training, with Broadcom) and TPU 8i (inference, with MediaTek), previewed at Cloud Next 2026 and targeting late 2027.',
       body: 'A TPU skips the GPU\'s thousands of general-purpose cores. Instead it has large systolic arrays, grids of multipliers that pass data from one neighbor to the next like a bucket brigade, so a number fetched from memory once gets used many times. Google spends its effort on the network: 64-chip cubes joined by optical circuit switches that physically steer light with mirrors.',
-      pick: 'Ironwood: a trick answer. You can\'t buy one. Google only rents TPUs out, through Google Cloud.',
+      pick: 'Ironwood: a trick answer. For now you can only rent TPUs, through Google Cloud. Google is reportedly in talks to sell them to Meta, but no sale is confirmed.',
       cap: 192, bw: 7.37, scale: 9216
     },
     amazon: {
@@ -556,11 +556,11 @@
       note: 'CPUs are becoming the orchestration layer for agentic AI workloads; Arm data-center royalties are growing fast.' },
     { id: 'memory', category: 'supply', name: 'Memory (HBM, DRAM)', subtitle: 'Feeds the accelerators',
       groups: [{ label: null, companies: ['SK hynix', 'Samsung', 'Micron'] }],
-      stat: 'Micron market cap ~ $1.1T (Sep 2026) on HBM demand',
+      stat: 'Micron passed a $1T market cap in May 2026 on HBM demand',
       note: 'HBM supply is a binding constraint on accelerator output.' },
     { id: 'foundry', category: 'supply', name: 'Foundry and packaging', subtitle: 'Manufactures the designs',
       groups: [{ label: null, companies: ['TSMC', 'Samsung Foundry', 'Intel Foundry'] }],
-      stat: 'TSMC market cap ~ $2.2T (Sep 2026)',
+      stat: 'TSMC market cap ~ $1.7T (Dec 2026)',
       note: 'TSMC makes nearly every leading-edge AI chip, including advanced packaging (CoWoS).' },
     { id: 'equipment', category: 'supply', name: 'Equipment', subtitle: 'Machines that make chips',
       groups: [{ label: null, companies: ['ASML', 'Applied Materials', 'Lam Research', 'KLA', 'Tokyo Electron'] }],

@@ -480,7 +480,7 @@ a.entry:focus-visible .entry-title {
 
 /* 1. the lineup */
 
-.stage { position: relative; height: 340vh; margin-top: 1rem; }
+.stage { position: relative; height: 300vh; margin-top: 1rem; }
 .stage-sticky {
   position: sticky;
   top: 0;
@@ -890,7 +890,7 @@ a.entry:focus-visible .entry-title {
 /* ---- story: small screens ---- */
 
 @media (max-width: 48rem) {
-  .stage { height: 320vh; }
+  .stage { height: 290vh; }
   .lineup { grid-template-columns: repeat(2, 1fr); row-gap: 1rem; width: 92vw; bottom: 4vh; }
   .pick-obj { max-width: 9.5rem; }
   .pick-model { font-size: 0.8rem; }
