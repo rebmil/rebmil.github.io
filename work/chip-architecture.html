@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inside the AI Chip — Rebecca G Miller</title>
-<meta name="description" content="A visual breakdown of the physical architecture of AI accelerators from Nvidia, Google, Amazon and SpaceXAI.">
+<title>Inside the AI Accelerator — Rebecca G Miller</title>
+<meta name="description" content="A visual breakdown of the physical architecture of AI accelerators from Nvidia, AMD, Google and Amazon.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -26,8 +26,8 @@
   <section class="band band-hero">
     <div class="story-col">
       <p class="kicker">Work · Explainer · Dec 2026</p>
-      <h1 class="story-title">What's actually <span class="mark">inside</span> an AI chip?</h1>
-      <p class="story-dek">Nvidia, Google, Amazon and SpaceXAI all spend billions on silicon to train models. Their chips look alike from a distance. Up close, each company made different bets about where the math happens, where the memory sits, and how many chips can work as one.</p>
+      <h1 class="story-title">What's actually <span class="mark">inside</span> an AI accelerator?</h1>
+      <p class="story-dek">Nvidia, AMD, Google and Amazon all build the silicon that frontier models train on. From a distance their chips look alike. Up close, each company made different bets about where the math happens, where the memory sits, and how many chips can work as one.</p>
       <p class="byline">By Rebecca G Miller</p>
     </div>
   </section>
@@ -75,7 +75,7 @@
     <div class="scrolly-steps">
       <div class="step" data-step="die">
         <p class="step-num">01 · Compute</p>
-        <p><strong>The compute die</strong> is a slab of silicon holding tens or hundreds of billions of transistors, arranged into blocks built to multiply matrices. Nvidia calls them tensor cores, Google calls them matrix units, and Amazon calls them NeuronCores. Big chips now use <em>two</em> dies side by side, because a single die can't be larger than the lithography machine's printable field, about 26 × 33 mm.</p>
+        <p><strong>The compute die</strong> is a slab of silicon holding tens or hundreds of billions of transistors, arranged into blocks built to multiply matrices. Nvidia calls them tensor cores, AMD calls them matrix cores, Google calls them matrix units, and Amazon calls them NeuronCores. Big chips now use <em>two</em> dies side by side, because a single die can't be larger than the lithography machine's printable field, about 26 × 33 mm.</p>
       </div>
       <div class="step" data-step="hbm">
         <p class="step-num">02 · Memory</p>
@@ -87,7 +87,7 @@
       </div>
       <div class="step" data-step="links">
         <p class="step-num">04 · Links</p>
-        <p><strong>Chip-to-chip links</strong> leave the package so many accelerators can share one model. Nvidia uses NVLink, Google uses ICI, and Amazon uses NeuronLink. This is where the four companies differ most, because it decides how big a single "computer" can get.</p>
+        <p><strong>Chip-to-chip links</strong> leave the package so many accelerators can share one model. Nvidia uses NVLink, AMD uses UALink, Google uses ICI, and Amazon uses NeuronLink. This is where the four companies differ most, because it decides how big a single "computer" can get.</p>
       </div>
       <div class="step" data-step="all">
         <p class="step-num">05 · The whole thing</p>
@@ -100,13 +100,14 @@
   <section class="band band-alt">
     <div class="story-col">
       <h2 class="section-title">Four companies, four bets</h2>
-      <p>Pick a company to see its current flagship chip drawn on the same template.</p>
+      <p class="framing">Two of these companies sell chips to anyone. The other two build chips for their own data centers and rent out the capacity. That split explains most of their design choices.</p>
+      <p>Pick a company to see its current flagship accelerator drawn on the same template.</p>
 
       <div class="tabs" role="tablist" aria-label="Company">
-        <button role="tab" class="tab" data-co="nvidia" aria-selected="true">Nvidia</button>
-        <button role="tab" class="tab" data-co="google" aria-selected="false">Google</button>
-        <button role="tab" class="tab" data-co="amazon" aria-selected="false">Amazon</button>
-        <button role="tab" class="tab" data-co="spacexai" aria-selected="false">SpaceXAI</button>
+        <button role="tab" class="tab" data-co="nvidia" aria-selected="true">Nvidia <span class="tab-tag">Merchant</span></button>
+        <button role="tab" class="tab" data-co="amd" aria-selected="false">AMD <span class="tab-tag">Merchant</span></button>
+        <button role="tab" class="tab" data-co="google" aria-selected="false">Google <span class="tab-tag">Custom</span></button>
+        <button role="tab" class="tab" data-co="amazon" aria-selected="false">Amazon <span class="tab-tag">Custom</span></button>
       </div>
 
       <div class="co-panel" role="tabpanel" aria-live="polite">
@@ -118,6 +119,7 @@
           <p class="co-bet" id="co-bet"></p>
           <dl class="spec" id="co-spec"></dl>
           <p class="co-body" id="co-body"></p>
+          <p class="co-next" id="co-next" hidden></p>
         </div>
       </div>
     </div>
@@ -131,7 +133,7 @@
     <div class="toggle" role="group" aria-label="Metric">
       <button class="toggle-btn" data-metric="cap" aria-pressed="true">Memory per chip</button>
       <button class="toggle-btn" data-metric="bw" aria-pressed="false">Memory bandwidth</button>
-      <button class="toggle-btn" data-metric="scale" aria-pressed="false">Chips acting as one</button>
+      <button class="toggle-btn" data-metric="scale" aria-pressed="false">Accelerators acting as one</button>
     </div>
 
     <div class="bars" id="bars" aria-live="polite"></div>
@@ -141,26 +143,39 @@
   <!-- ===== zoom out ===== -->
   <section class="band band-dark">
     <div class="story-col">
-      <h2 class="section-title">Zoom out: the chip isn't the computer</h2>
+      <h2 class="section-title">Zoom out: the accelerator isn't the computer</h2>
       <p>A frontier model doesn't fit on one chip, or even on one rack. What matters is how many chips can share memory and talk at full speed, and each company draws that line in a different place.</p>
 
       <ol class="ladder">
         <li><span class="ladder-n">2</span><span class="ladder-t"><strong>dies</strong> in one Nvidia Rubin package, joined so tightly that software sees a single GPU.</span></li>
-        <li><span class="ladder-n">72</span><span class="ladder-t"><strong>GPUs</strong> in an Nvidia NVL72 rack, all connected through NVLink switches.</span></li>
+        <li><span class="ladder-n">72</span><span class="ladder-t"><strong>GPUs</strong> in one rack: Nvidia's NVL72, connected through NVLink switches, or AMD's Helios, connected over UALink.</span></li>
         <li><span class="ladder-n">144</span><span class="ladder-t"><strong>Trainium3 chips</strong> in an Amazon UltraServer, wired all-to-all through NeuronSwitch.</span></li>
         <li><span class="ladder-n">9,216</span><span class="ladder-t"><strong>TPUs</strong> in one Google Ironwood pod, arranged as 64-chip cubes linked by optical switches that redirect light with tiny mirrors.</span></li>
-        <li><span class="ladder-n">~550,000</span><span class="ladder-t"><strong>Nvidia GPUs</strong> in SpaceXAI's Colossus 2 cluster in Memphis, as of Musk's September 2026 count. That's a network of racks rather than one memory domain, but it's the largest single training site reported.</span></li>
       </ol>
+
+      <aside class="buying">
+        <p class="buying-head">Who's buying</p>
+        <p class="buying-n">~550,000 <span>Nvidia GPUs</span></p>
+        <p>SpaceXAI is the clearest example of the buyer's bet: about 550,000 Nvidia GPUs in Colossus 2 in Memphis, per Musk's September 2026 count. They're networked as racks rather than as one memory domain, so this is a cluster size, not a scale-up number like the ones above. A custom chip with Broadcom has been reported, and Musk denies it.</p>
+        <p class="buying-src">Sources: <a href="https://opensourcetrades.com/2026/09/25/elon-musk-says-xais-colossus-2-could-more-than-double-nvidia-chip-count-by-year-end/" target="_blank" rel="noopener">Musk on Colossus 2 GPU counts</a> · <a href="https://www.techspot.com/news/115008-spacex-reportedly-designing-own-ai-chip-broadcom-but.html" target="_blank" rel="noopener">TechSpot on the Broadcom report</a> · <a href="https://en.wikipedia.org/wiki/SpaceXAI" target="_blank" rel="noopener">SpaceXAI</a></p>
+      </aside>
     </div>
+  </section>
+
+  <!-- ===== industry map ===== -->
+  <section class="story-col" id="industry">
+    <h2 class="section-title">Who makes the chips?</h2>
+    <p>No company on this page builds a chip by itself. A design company draws the chip, and three layers of suppliers turn that design into hardware. Every accelerator above passes through the same few companies.</p>
+    <div class="stack" id="stack"></div>
   </section>
 
   <section class="story-col">
     <h2 class="section-title">What to take away</h2>
     <ul class="takeaways">
-      <li><strong>Nvidia</strong> sells the most complete system: the chip, the rack, the switches and the software. Rubin pushes memory bandwidth higher than anything else on this page.</li>
+      <li><strong>Nvidia</strong> sells the most complete system: chip, rack, switches and CUDA. Its lead is the software and the ecosystem more than any single spec.</li>
+      <li><strong>AMD</strong> wins on memory per chip and bets on open standards (UALink, ROCm) to pull buyers away from Nvidia's closed stack.</li>
       <li><strong>Google</strong> built the largest single machine. Optical switching lets thousands of TPUs act as one, a bet it has refined over seven generations.</li>
       <li><strong>Amazon</strong> competes on cost per token. Trainium3 is smaller per chip, but AWS doubles the chip count in its scale-up domain and controls the price.</li>
-      <li><strong>SpaceXAI</strong> is the buyer, not the builder. Its bet is speed of deployment at enormous scale on Nvidia hardware, with a custom chip reported but officially denied.</li>
     </ul>
 
     <h2 class="section-title">Sources</h2>
@@ -168,11 +183,10 @@
       <li><a href="https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/" target="_blank" rel="noopener">Nvidia, Blackwell architecture</a></li>
       <li><a href="https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era" target="_blank" rel="noopener">Nvidia developer blog, Inside Blackwell Ultra</a></li>
       <li><a href="https://physicalailab.io/en/nvidia-rubin-gpu-specs-hbm4-bandwidth-vera-rubin-nvl72/" target="_blank" rel="noopener">Rubin GPU specs: launch vs. shipping bandwidth</a></li>
+      <li><a href="https://www.amd.com/en/products/accelerators/instinct/mi400.html" target="_blank" rel="noopener">AMD, Instinct MI400 series</a></li>
+      <li><a href="https://www.amd.com/en/products/rackscale-solutions/helios.html" target="_blank" rel="noopener">AMD, Helios rack</a></li>
       <li><a href="https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/" target="_blank" rel="noopener">AWS, Announcing EC2 Trn3 UltraServers</a></li>
       <li><a href="https://introl.com/blog/google-tpu-architecture-complete-guide-7-generations" target="_blank" rel="noopener">Google TPU architecture: 7 generations</a></li>
-      <li><a href="https://en.wikipedia.org/wiki/SpaceXAI" target="_blank" rel="noopener">SpaceXAI (Wikipedia)</a></li>
-      <li><a href="https://opensourcetrades.com/2026/09/25/elon-musk-says-xais-colossus-2-could-more-than-double-nvidia-chip-count-by-year-end/" target="_blank" rel="noopener">Musk on Colossus 2 GPU counts, Sep 2026</a></li>
-      <li><a href="https://www.techspot.com/news/115008-spacex-reportedly-designing-own-ai-chip-broadcom-but.html" target="_blank" rel="noopener">TechSpot, SpaceX reportedly designing chip with Broadcom; Musk denies</a></li>
       <li><a href="https://mlq.ai/academy/how-chips-work/transistors-and-semiconductors/" target="_blank" rel="noopener">MLQ.ai, How Chips Work (background)</a></li>
     </ul>
     <p class="chart-note">Specs are vendor-published where available. Diagrams are schematic: die and memory-stack counts follow public specs, but sizes and placement are illustrative.</p>
@@ -207,31 +221,33 @@
   var CO = {
     nvidia: {
       chip: 'Vera Rubin GPU · 2026',
-      bet: 'The bet: maximum memory bandwidth, plus the whole rack.',
+      bet: 'The bet: sell the whole system, from chip to rack to CUDA.',
       dies: 2, hbm: 8, dieLabel: '2 compute dies', hbmLabel: '8 × HBM4',
-      spec: [['Transistors', '336 billion'], ['Memory', '288 GB HBM4'], ['Bandwidth', '19.2 TB/s (22 at launch)'], ['Compute', '50 PFLOPS NVFP4'], ['Link', 'NVLink 6'], ['Scale-up', '72 GPUs (NVL72)']],
+      spec: [['Transistors', '336 billion'], ['Memory', '288 GB HBM4'], ['Bandwidth', '22 TB/s at launch (19.2 shipping)'], ['Compute', '50 PFLOPS NVFP4'], ['Link', 'NVLink 6'], ['Scale-up', '72 GPUs (NVL72)']],
       body: 'Rubin follows Blackwell\'s design: two reticle-sized dies joined so tightly they behave as one GPU, surrounded by eight stacks of the new HBM4 memory. Nvidia\'s real product is the NVL72 rack, which pairs 72 of these GPUs with 36 Vera CPUs, all connected through NVLink switches into one giant GPU.'
+    },
+    amd: {
+      chip: 'Instinct MI455X · 2026',
+      bet: 'The bet: the most memory per chip, on an open rack.',
+      dies: 2, hbm: 12, dieLabel: 'chiplet compute', hbmLabel: '12 × HBM4',
+      spec: [['Transistors', '320 billion'], ['Memory', '432 GB HBM4 (12 stacks)'], ['Bandwidth', 'Up to 23.3 TB/s (19.6 in some AMD materials)'], ['Compute', '40 PFLOPS MXFP4'], ['Link', 'UALink over Ethernet (UALoE) + Infinity Fabric'], ['Scale-up', '72 GPUs (Helios rack)']],
+      body: 'AMD\'s answer to NVL72. Helios packs 72 MI455X GPUs, EPYC "Venice" CPUs and Pensando networking into one rack, linked over UALink, an open standard instead of a proprietary switch. Its pitch is 50% more HBM per GPU than Rubin and less vendor lock-in.'
     },
     google: {
       chip: 'TPU v7 "Ironwood" · 2025–26',
       bet: 'The bet: a systolic array, and the biggest single machine.',
-      dies: 1, hbm: 8, dieLabel: 'TensorCores + SparseCores', hbmLabel: '8 × HBM3e',
-      spec: [['Memory', '192 GB HBM3e'], ['Bandwidth', '7.37 TB/s'], ['Compute', '4.6 PFLOPS FP8'], ['Link', 'ICI, 1.2 TB/s'], ['Scale-up', '9,216 chips per pod'], ['Topology', '3D torus + optical switches']],
+      dies: 1, hbm: 8, dieLabel: 'Tensor + SparseCores', hbmLabel: '8 × HBM3e',
+      spec: [['Memory', '192 GB HBM3e'], ['Bandwidth', '7.37 TB/s'], ['Compute', '4.6 PFLOPS FP8'], ['Link', 'ICI, 1.2 TB/s'], ['Scale-up', '9,216 chips per pod'], ['Topology', '3D torus + optical switches'], ['Design partner', 'Broadcom']],
+      next: 'Next: TPU 8t (training, with Broadcom) and TPU 8i (inference, with MediaTek), previewed at Cloud Next 2026 and targeting late 2027.',
       body: 'A TPU skips the GPU\'s thousands of general-purpose cores. Instead it has large systolic arrays, grids of multipliers that pass data from one neighbor to the next like a bucket brigade, so a number fetched from memory once gets used many times. Google spends its effort on the network: 64-chip cubes joined by optical circuit switches that physically steer light with mirrors.'
     },
     amazon: {
       chip: 'Trainium3 · Dec 2025',
       bet: 'The bet: good-enough chips, many of them, at a lower price.',
       dies: 1, hbm: 4, dieLabel: '8 NeuronCore-v4', hbmLabel: '4 × HBM3e',
-      spec: [['Process', '3 nm (AWS\'s first)'], ['Memory', '144 GB HBM3e'], ['Bandwidth', '4.9 TB/s'], ['Compute', '2.52 PFLOPS FP8'], ['Link', 'NeuronLink + NeuronSwitch'], ['Scale-up', '144 chips (UltraServer)']],
+      spec: [['Process', '3 nm (AWS\'s first)'], ['Memory', '144 GB HBM3e'], ['Bandwidth', '4.9 TB/s'], ['Compute', '2.52 PFLOPS FP8'], ['Link', 'NeuronLink + NeuronSwitch'], ['Scale-up', '144 chips (UltraServer)'], ['Design', 'In-house (Annapurna Labs)']],
+      next: 'Next: Trainium3SR (Trainium3 paired with an SRAM inference chip) is shipping in limited availability now; Trainium4 is planned for the second half of 2027.',
       body: 'Each NeuronCore contains separate tensor, vector, scalar and general-purpose (GPSIMD) engines. Per chip, Trainium3 is the smallest on this page. Amazon makes up for it by fitting 144 chips into one UltraServer with an all-to-all switch, and by pricing its own silicon below rented Nvidia GPUs.'
-    },
-    spacexai: {
-      chip: 'Nvidia GB200 / GB300 · Colossus 2',
-      bet: 'The bet: buy, don\'t build, and deploy faster than anyone.',
-      dies: 2, hbm: 8, dieLabel: 'Blackwell Ultra (Nvidia)', hbmLabel: '8 × HBM3e',
-      spec: [['Chip', 'Nvidia Blackwell Ultra (GB300)'], ['Memory', '288 GB HBM3e'], ['Link', 'NVLink 5, 1.8 TB/s'], ['Cluster', '~110k GB200 + ~440k GB300'], ['Site', 'Colossus 2, Memphis'], ['Own chip', 'Reported with Broadcom; Musk denies']],
-      body: 'SpaceXAI, formed when SpaceX acquired xAI in February 2026, has no accelerator of its own in production. It trains Grok on Nvidia Blackwell GPUs at a scale nobody else has publicly matched. Reuters has since reported a custom chip with Broadcom built by TSMC for around mid-2028. Musk called the report "not true," so the diagram shows Nvidia silicon.'
     }
   };
 
@@ -271,6 +287,7 @@
     document.getElementById('co-chip').textContent = d.chip;
     document.getElementById('co-bet').textContent = d.bet;
     document.getElementById('co-body').textContent = d.body;
+    var nx = document.getElementById('co-next'); nx.textContent = d.next || ''; nx.hidden = !d.next;
     var dl = document.getElementById('co-spec'); dl.innerHTML = '';
     d.spec.forEach(function (row) {
       var dt = document.createElement('dt'); dt.textContent = row[0];
@@ -284,18 +301,18 @@
 
   /* ---------- comparison bars ---------- */
   var ROWS = [
+    { co: 'amd',      name: 'AMD MI455X' },
     { co: 'nvidia',   name: 'Nvidia Rubin' },
-    { co: 'spacexai', name: 'SpaceXAI (Nvidia GB300)' },
     { co: 'google',   name: 'Google Ironwood' },
     { co: 'amazon',   name: 'Amazon Trainium3' }
   ];
   var METRICS = {
-    cap:   { vals: [288, 288, 192, 144], fmt: function (v) { return v + ' GB'; }, log: false,
+    cap:   { vals: [432, 288, 192, 144], fmt: function (v) { return v + ' GB'; }, log: false,
              note: 'HBM capacity per chip. More memory means bigger models, or more users at once, per chip.' },
-    bw:    { vals: [19.2, 8, 7.37, 4.9], fmt: function (v) { return v + ' TB/s'; }, log: false,
-             note: 'HBM bandwidth per chip: how fast weights can be fed to the math units. Rubin shows Nvidia\'s shipping figure (22 TB/s was quoted at launch). The GB300 figure is Nvidia\'s published spec for Blackwell Ultra.' },
+    bw:    { vals: [23.3, 22, 7.37, 4.9], fmt: function (v) { return v + ' TB/s'; }, log: false,
+             note: 'Peak HBM bandwidth per chip as each vendor announced it: how fast weights can be fed to the math units. Lower figures have since been listed for both MI455X (19.6 TB/s) and Rubin (19.2 TB/s shipping). Ironwood and Trainium3 have one published figure each.' },
     scale: { vals: [72, 72, 9216, 144], fmt: function (v) { return v.toLocaleString() + ' chips'; }, log: true,
-             note: 'Chips in one scale-up domain (one NVLink rack, TPU pod or UltraServer). Log scale: Google\'s pod is 128× Nvidia\'s rack.' }
+             note: 'Chips in one scale-up domain (one Helios or NVL72 rack, TPU pod or UltraServer). Log scale: Google\'s pod is 128× an AMD or Nvidia rack.' }
   };
   var bars = document.getElementById('bars');
   function showMetric(m) {
@@ -319,6 +336,66 @@
   }
   document.querySelectorAll('.toggle-btn').forEach(function (b) { b.addEventListener('click', function () { showMetric(b.dataset.metric); }); });
   showMetric('cap');
+
+  /* ---------- industry map ---------- */
+  var LAYERS = [
+    { id: 'merchant', category: 'designer', name: 'Merchant AI accelerators', subtitle: 'GPUs sold to anyone',
+      groups: [{ label: null, companies: ['Nvidia', 'AMD', 'Intel'] }],
+      stat: 'Nvidia FQ3 FY27: $115.8B revenue, $107.6B data center; guided $130B next quarter (ex-China)',
+      note: 'Nvidia remains dominant; AMD guided to out-revenue Intel in Q4 2026 (~$17B vs ~$15.5B midpoint).' },
+    { id: 'custom', category: 'designer', name: 'Custom silicon (ASIC)', subtitle: 'Built for one buyer',
+      groups: [{ label: 'Partners', companies: ['Broadcom', 'Marvell', 'MediaTek'] },
+               { label: 'Owners', companies: ['Google TPU', 'AWS Trainium', 'Meta MTIA', 'Microsoft Maia'] }],
+      stat: 'Broadcom FQ4 FY26 AI revenue: $22.3B (+245% YoY); FY27 AI guidance raised to $125B',
+      note: 'Fastest-growing layer. Broadcom\'s custom-chip customers: Google, Anthropic, Meta, OpenAI.' },
+    { id: 'cpu-edge', category: 'designer', name: 'CPUs, mobile, edge', subtitle: 'x86, Arm, phones, PCs',
+      groups: [{ label: null, companies: ['Intel', 'AMD', 'Qualcomm', 'Apple', 'Arm (IP)'] }],
+      stat: 'AMD Q3 2026 revenue: $13.4B (+45% YoY)',
+      note: 'CPUs are becoming the orchestration layer for agentic AI workloads; Arm data-center royalties are growing fast.' },
+    { id: 'memory', category: 'supply', name: 'Memory (HBM, DRAM)', subtitle: 'Feeds the accelerators',
+      groups: [{ label: null, companies: ['SK hynix', 'Samsung', 'Micron'] }],
+      stat: 'Micron market cap ~ $1.1T (Sep 2026) on HBM demand',
+      note: 'HBM supply is a binding constraint on accelerator output.' },
+    { id: 'foundry', category: 'supply', name: 'Foundry and packaging', subtitle: 'Manufactures the designs',
+      groups: [{ label: null, companies: ['TSMC', 'Samsung Foundry', 'Intel Foundry'] }],
+      stat: 'TSMC market cap ~ $2.2T (Sep 2026)',
+      note: 'TSMC makes nearly every leading-edge AI chip, including advanced packaging (CoWoS).' },
+    { id: 'equipment', category: 'supply', name: 'Equipment', subtitle: 'Machines that make chips',
+      groups: [{ label: null, companies: ['ASML', 'Applied Materials', 'Lam Research', 'KLA', 'Tokyo Electron'] }],
+      stat: 'ASML is the sole supplier of EUV lithography',
+      note: 'Upstream chokepoint for every leading-edge fab.' }
+  ];
+  var ON_PAGE = ['Nvidia', 'AMD', 'Google TPU', 'AWS Trainium', 'SK hynix', 'Samsung', 'Micron', 'TSMC', 'Broadcom'];
+  var HEADS = { designer: 'Designers: who draws the chip', supply: 'Supply chain: who makes it real' };
+  var stack = document.getElementById('stack');
+  var lastCat = null;
+  LAYERS.forEach(function (L) {
+    if (L.category !== lastCat) {
+      var h = document.createElement('p'); h.className = 'stack-head stack-head-' + L.category;
+      h.textContent = HEADS[L.category]; stack.appendChild(h); lastCat = L.category;
+    }
+    var card = document.createElement('article');
+    card.className = 'layer layer-' + L.category; card.id = 'layer-' + L.id;
+    var top = document.createElement('div'); top.className = 'layer-top';
+    var name = document.createElement('h3'); name.className = 'layer-name'; name.textContent = L.name;
+    var sub = document.createElement('span'); sub.className = 'layer-sub'; sub.textContent = L.subtitle;
+    top.appendChild(name); top.appendChild(sub); card.appendChild(top);
+    L.groups.forEach(function (g) {
+      var row = document.createElement('div'); row.className = 'layer-group';
+      if (g.label) { var gl = document.createElement('span'); gl.className = 'layer-glabel'; gl.textContent = g.label; row.appendChild(gl); }
+      g.companies.forEach(function (c) {
+        var pill = document.createElement('span'); pill.className = 'pill' + (ON_PAGE.indexOf(c) > -1 ? ' pill-on' : '');
+        pill.textContent = c; row.appendChild(pill);
+      });
+      card.appendChild(row);
+    });
+    var stat = document.createElement('p'); stat.className = 'layer-stat'; stat.textContent = L.stat; card.appendChild(stat);
+    var note = document.createElement('p'); note.className = 'layer-note'; note.textContent = L.note; card.appendChild(note);
+    stack.appendChild(card);
+  });
+  var key = document.createElement('p'); key.className = 'chart-note';
+  key.innerHTML = '<span class="pill pill-on pill-key">Highlighted</span> companies make or supply a chip covered above. Financial figures are as reported through late 2026.';
+  stack.appendChild(key);
 })();
 </script>
 </body>
