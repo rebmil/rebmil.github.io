@@ -8,8 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/styles.css?v=20261217e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Inter+Tight:wght@200;300&family=DM+Mono&family=Figtree:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400&family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261218a">
 </head>
 <body class="rx">
 
@@ -35,11 +35,69 @@
 
     <svg class="rx-scene on" data-scene="intro" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="intro"></g></svg>
     <svg class="rx-scene" data-scene="classic" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="classic"></g></svg>
-    <svg class="rx-scene" data-scene="iso" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="iso"></g></svg>
-    <svg class="rx-scene" data-scene="chai" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="chai"></g></svg>
-    <svg class="rx-scene" data-scene="bio" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="bio"></g></svg>
-    <svg class="rx-scene" data-scene="anth" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="anth"></g></svg>
-    <svg class="rx-scene" data-scene="ins" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="ins"></g></svg>
+    <!-- company panels: each is styled after that company's own website (type, color, layout); all art is original -->
+    <div class="rx-scene rx-brand b-iso" data-scene="iso">
+      <div class="b-bar"><span class="b-name">Isomorphic Labs</span><span class="b-plus"></span></div>
+      <div class="b-hero">
+        <p class="b-h">Structure first,<br>then the medicine</p>
+        <p class="b-p">Its in-house engine, IsoDDE, predicts how a drug molecule fits into its protein, so chemists can design for the pocket instead of screening blind.</p>
+        <span class="b-btn"><span>IsoDDE · in-house</span><i>→</i></span>
+      </div>
+      <svg class="b-art" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice"><g data-art="iso"></g></svg>
+      <p class="b-credit">Styled after isomorphiclabs.com · illustrations are original</p>
+    </div>
+
+    <div class="rx-scene rx-brand b-chai" data-scene="chai">
+      <div class="b-bar"><span class="b-name">Chai Discovery</span><span class="b-menu"><i></i><i></i></span></div>
+      <div class="b-card">
+        <svg class="b-art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice"><g data-art="chai"></g></svg>
+        <div class="b-hero">
+          <p class="b-h">Antibodies, designed<br>from scratch</p>
+          <p class="b-p">Chai-2 makes 20 or fewer designs per target and tests them in a single round of lab work.</p>
+        </div>
+      </div>
+      <p class="b-credit">Styled after chaidiscovery.com · illustrations are original</p>
+    </div>
+
+    <div class="rx-scene rx-brand b-bio" data-scene="bio">
+      <div class="b-bar"><span class="b-name">Biohub</span><span class="b-menu"><i></i><i></i></span></div>
+      <div class="b-hero">
+        <p class="b-h">Open models for all of biology</p>
+        <p class="b-p">A nonprofit that gives its protein models away, and is paying to create the data everyone else will use.</p>
+        <p class="b-quote">The ESM models are free to use under an MIT license, and the $500 million Virtual Biology Initiative is building open datasets of human cells.</p>
+        <span class="b-link">Learn more<i>→</i></span>
+      </div>
+      <div class="b-block"><svg class="b-art" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice"><g data-art="bio"></g></svg></div>
+      <p class="b-credit">Styled after biohub.org · illustrations are original</p>
+    </div>
+
+    <div class="rx-scene rx-brand b-anth" data-scene="anth">
+      <div class="b-bar"><span class="b-name">Anthropic</span><span class="b-pill">Claude</span></div>
+      <div class="b-hero">
+        <p class="b-h"><b>One model, every step.</b><span class="b-more"> Claude is put to work on picking targets, designing molecules, reading lab data and drafting the paperwork of trials.</span></p>
+      </div>
+      <div class="b-card"><svg class="b-art" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet"><g data-art="anth"></g></svg></div>
+      <p class="b-credit">Styled after anthropic.com · illustrations are original</p>
+    </div>
+
+    <div class="rx-scene rx-brand b-ins" data-scene="ins">
+      <div class="b-bar"><span class="b-name">Insilico Medicine</span><span class="b-menu"><i></i><i></i><i></i></span></div>
+      <div class="b-banner">Rentosertib: <em>Phase III</em><span class="b-go">First patient dosed Sept 2026</span></div>
+      <div class="b-hero">
+        <p class="b-h">From target to trial</p>
+        <p class="b-p">AI-picked target, AI-drawn molecule, and its own clinical trials.</p>
+      </div>
+      <div class="b-grid">
+        <div class="b-tool" style="--i:0"><span class="b-tag">Biology</span><svg viewBox="0 0 24 24"><g data-ic="0"></g></svg><b>Target</b><span>TNIK, flagged by its models</span></div>
+        <div class="b-tool" style="--i:1"><span class="b-tag c">Chemistry</span><svg viewBox="0 0 24 24"><g data-ic="1"></g></svg><b>Molecule</b><span>Rentosertib, generated</span></div>
+        <div class="b-tool" style="--i:2"><span class="b-tag k">Clinic</span><svg viewBox="0 0 24 24"><g data-ic="2"></g></svg><b>Preclinical</b><span>Safety in the lab</span></div>
+        <div class="b-tool" style="--i:3"><span class="b-tag k">Clinic</span><svg viewBox="0 0 24 24"><g data-ic="3"></g></svg><b>Phase I</b><span>First doses in people</span></div>
+        <div class="b-tool" style="--i:4"><span class="b-tag k">Clinic</span><svg viewBox="0 0 24 24"><g data-ic="4"></g></svg><b>Phase IIa</b><span>71 patients</span></div>
+        <div class="b-tool now" style="--i:5"><span class="b-tag k">Clinic</span><svg viewBox="0 0 24 24"><g data-ic="5"></g></svg><b>Phase III</b><span>320 patients, under way</span></div>
+      </div>
+      <p class="b-credit">Styled after insilico.com · illustrations are original</p>
+    </div>
+
     <svg class="rx-scene" data-scene="left" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><g data-art="left"></g></svg>
 
     <div class="rx-counters" id="rx-counters"></div>
@@ -230,7 +288,7 @@
       <p>The real test comes over the next few years, as these molecules reach patients. The one to watch first is GENESIS-IPF-3, whose main results are expected around the end of the decade.</p>
 
       <h3 class="rx-h3">My methods</h3>
-      <p class="rx-small">I picked five organizations that were among the most visible in AI drug discovery in 2026 and that take clearly different approaches. Facts come from company announcements, preprints, ClinicalTrials.gov and BIO's 2011–2020 clinical success-rate study, and are current as of the date at the top of this page; a weekly check keeps them up to date (see <a href="/updates.html">what has changed</a>). Most performance figures here (hit rates, benchmark accuracy, time saved) are reported by the companies themselves and have not been independently replicated; preprints are flagged. "Furthest stage" means the most advanced program each organization has disclosed for itself, not its partners' programs. Illustrations are diagrams, not data, except the antibody grid, which shows Chai-2's roughly 16% hit rate as 3 of 20. The format is borrowed from The Pudding's <a href="https://pudding.cool/2018/05/cookies/" target="_blank" rel="noopener">Baking the Most Average Chocolate Chip Cookie</a>.</p>
+      <p class="rx-small">I picked five organizations that were among the most visible in AI drug discovery in 2026 and that take clearly different approaches. Facts come from company announcements, preprints, ClinicalTrials.gov and BIO's 2011–2020 clinical success-rate study, and are current as of the date at the top of this page; a weekly check keeps them up to date (see <a href="/updates.html">what has changed</a>). Most performance figures here (hit rates, benchmark accuracy, time saved) are reported by the companies themselves and have not been independently replicated; preprints are flagged. "Furthest stage" means the most advanced program each organization has disclosed for itself, not its partners' programs. Illustrations are diagrams, not data. Each company's panel on the left is styled after that company's own website (its colors, type and layout, using free look-alike fonts) to show how it presents itself; the illustrations in them are my own, not the companies', and the companies did not make or endorse them. The format is borrowed from The Pudding's <a href="https://pudding.cool/2018/05/cookies/" target="_blank" rel="noopener">Baking the Most Average Chocolate Chip Cookie</a>.</p>
 
       <h3 class="rx-h3">Sources</h3>
       <ul class="rx-sources">
@@ -422,111 +480,130 @@
     lbl(g, 300, 626, '…to find one medicine');
   })();
 
-  // isomorphic: a molecule docking into a protein pocket
+  /* ================= company panels: original art in each company's site style ================= */
   (function () {
-    var g = art('iso'); bg(g, 'iso');
-    lbl(g, 300, 122, 'predict exactly how a molecule fits');
-    var P = 'M140 430 C108 334 160 248 246 238 C272 235 280 282 300 284 C320 286 328 235 354 238 C440 248 494 330 462 424 C444 496 384 556 300 556 C214 556 158 500 140 430 Z';
-    el('path', { d: P, 'class': 'k-protein' }, g);
-    for (var i = 0; i < 6; i++) {
-      var s = 1 - i * 0.12;
-      el('path', { d: P, 'class': 'k-contour', 'vector-effect': 'non-scaling-stroke', transform: 'translate(' + (300 * (1 - s)).toFixed(1) + ' ' + (410 * (1 - s)).toFixed(1) + ') scale(' + s.toFixed(2) + ')', style: 'opacity:' + (0.8 - i * 0.11).toFixed(2) }, g);
+    var d = document.getElementById('rx-defs');
+    var rg = el('radialGradient', { id: 'g-bi-cloud', cx: '0.4', cy: '0.35', r: '0.7' }, d);
+    el('stop', { offset: '0', 'class': 'st-bi-hi' }, rg);
+    el('stop', { offset: '1', 'class': 'st-bi-lo' }, rg);
+    [['f-bi-blur', 9], ['f-ch-near', 3.2], ['f-ch-far', 10]].forEach(function (f) {
+      var fl = el('filter', { id: f[0], x: '-40%', y: '-40%', width: '180%', height: '180%' }, d);
+      el('feGaussianBlur', { stdDeviation: f[1] }, fl);
+    });
+  })();
+  function stipple(g, pts, cls, step, spread) {
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(len / step);
+      for (var k = 0; k <= n; k++) {
+        for (var pass = 0; pass < 3; pass++) {
+          var t = k / n;
+          el('circle', { cx: (a[0] + (b[0] - a[0]) * t + (rnd() - 0.5) * spread).toFixed(1), cy: (a[1] + (b[1] - a[1]) * t + (rnd() - 0.5) * spread).toFixed(1), r: (0.9 + rnd() * 1.3).toFixed(1), 'class': cls }, g);
+        }
+      }
     }
-    el('path', { d: 'M196 404 q18 -26 36 0 t36 0 t36 0 t36 0 t36 0 t36 0', 'class': 'k-helix' }, g);
-    el('path', { d: 'M216 466 q18 -26 36 0 t36 0 t36 0 t36 0 t36 0', 'class': 'k-helix' }, g);
-    glow(g, 300, 300, 80, 'iso');
-    el('path', { d: 'M262 300 C276 318 324 318 338 300', 'class': 'k-pocket' }, g);
-    var dock = el('g', { 'class': 'dock' }, g);
-    molecule(dock, [[282, 196, 15, 'iso'], [318, 196, 15, 'carbon'], [300, 164, 11, 'chai'], [342, 176, 9, 'ins'], [260, 216, 9, 'pearl']], [[0, 1], [0, 2], [1, 2], [1, 3], [0, 4]]);
+  }
+  function ring(cx, cy, r, rot) {
+    var p = [];
+    for (var i = 0; i <= 6; i++) { var a = rot + i * Math.PI / 3; p.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    return p;
+  }
+
+  // Isomorphic: mint-to-sky page, a soft grey cloud wrapped in cyan pixels, a stippled molecule
+  (function () {
+    var g = art('iso');
+    var px = el('g', {}, g), cx = 410, cy = 260;
+    for (var y = 60; y < 470; y += 11) {
+      for (var x = 150; x < 610; x += 11) {
+        var dd = Math.hypot((x - cx) * 0.9, y - cy), edge = 165 + 60 * Math.sin(Math.atan2(y - cy, x - cx) * 3 + 1);
+        var pr = dd < 120 ? 0.15 : Math.max(0, 1 - Math.abs(dd - edge) / 75);
+        if (rnd() < pr * 0.95) {
+          var c = rnd(), cls = (x > 500 && y > 360 && c < 0.25) ? 'b-iso-px3' : (c < 0.55 ? 'b-iso-px1' : 'b-iso-px2');
+          var sz = rnd() < 0.7 ? 8 : 5;
+          var r = el('rect', { x: x, y: y, width: sz, height: sz, 'class': cls }, px);
+          if (rnd() < 0.18) { r.setAttribute('class', cls + ' b-tw'); r.style.animationDelay = (rnd() * 3).toFixed(2) + 's'; }
+        }
+      }
+    }
+    var cl = el('g', { filter: 'url(#f-bi-blur)', 'class': 'b-iso-float' }, g);
+    el('circle', { cx: 300, cy: 320, r: 70, 'class': 'b-iso-teal' }, cl);
+    [[410, 230, 120], [330, 280, 92], [485, 300, 96], [405, 330, 90]].forEach(function (c) {
+      el('circle', { cx: c[0], cy: c[1], r: c[2], fill: 'url(#g-bi-cloud)' }, cl);
+    });
+    var m = el('g', { 'class': 'b-iso-mol' }, g);
+    stipple(m, ring(110, 300, 34, 0), 'b-iso-stip', 4, 7);
+    stipple(m, [[144, 300], [186, 276], [214, 300], [222, 344]], 'b-iso-stip', 4, 7);
+    stipple(m, ring(238, 372, 30, 0.5), 'b-iso-stip', 4, 7);
+    stipple(m, [[76, 300], [42, 280]], 'b-iso-stip', 4, 7);
+    stipple(m, [[186, 276], [186, 238]], 'b-iso-stip', 4, 7);
   })();
 
-  // chai: twenty designed antibodies, three bind (about 16%)
+  // Chai: a soft, out-of-focus periwinkle protein with a white antibody drifting in
   (function () {
-    var g = art('chai'); bg(g, 'chai');
-    lbl(g, 300, 128, '≤20 designs per target, tested once');
-    var hits = { 3: 1, 9: 1, 16: 1 };
-    for (var i = 0; i < 20; i++) {
-      var x = 140 + (i % 5) * 80, y = 214 + Math.floor(i / 5) * 88, hit = !!hits[i];
-      if (hit) glow(g, x, y, 56, 'chai');
-      el('rect', { x: x - 32, y: y - 40, width: 64, height: 78, rx: 12, 'class': hit ? 'k-tile k-tile-hit' : 'k-tile' }, g);
-      var a = el('g', { transform: 'translate(' + x + ' ' + y + ')', 'class': hit ? 'ab ab-hit' : 'ab' }, g);
-      el('path', { d: 'M0 26 L0 0 M0 0 L-15 -18 M0 0 L15 -18', 'class': hit ? 'k-ab k-ab-hit' : 'k-ab' }, a);
-      el('path', { d: 'M0 26 L0 0 M0 0 L-15 -18 M0 0 L15 -18', 'class': 'k-ab-shine' }, a);
-      if (hit) { var ag = el('g', { 'class': 'k-antigen' }, a); sphere(ag, 0, -28, 9, 'carbon'); }
+    var g = art('chai');
+    function blob(layer, n, rmin, rmax, cls) {
+      for (var i = 0; i < n; i++) {
+        var t = rnd(), yy = 90 + t * 420, w = 70 + 60 * Math.sin(t * 5.5) + 40 * (1 - t);
+        el('circle', { cx: (300 + (rnd() - 0.5) * 2 * w).toFixed(1), cy: yy.toFixed(1), r: (rmin + rnd() * (rmax - rmin)).toFixed(1), 'class': cls[Math.floor(rnd() * cls.length)] }, layer);
+      }
     }
-    lbl(g, 300, 580, 'about 1 in 6 designs bound its target');
+    blob(el('g', { filter: 'url(#f-ch-far)' }, g), 46, 26, 48, ['b-ch-3', 'b-ch-2']);
+    blob(el('g', { filter: 'url(#f-ch-near)' }, g), 150, 10, 24, ['b-ch-1', 'b-ch-2', 'b-ch-1', 'b-ch-3']);
+    var ab = el('g', { 'class': 'b-ch-ab' }, g), abi = el('g', { transform: 'translate(452 150) rotate(-35)' }, ab);
+    el('path', { d: 'M0 0 V58 M0 0 L-30 -40 M0 0 L30 -40', 'class': 'b-ch-y' }, abi);
+    el('path', { d: 'M-30 -40 L-38 -62 M30 -40 L38 -62', 'class': 'b-ch-y tip' }, abi);
   })();
 
-  // biohub: sequences in, a twisted protein ribbon out, free to use
+  // Biohub: a black video block, scrolling protein letters and a backbone that draws itself
   (function () {
-    var g = art('bio'); bg(g, 'bio');
-    var AA = 'ACDEFGHIKLMNPQRSTVWY';
-    for (var r = 0; r < 8; r++) {
+    var g = art('bio'), AA = 'ACDEFGHIKLMNPQRSTVWY';
+    for (var r = 0; r < 7; r++) {
       var s = '';
-      for (var i = 0; i < 22; i++) s += AA.charAt(Math.floor(rnd() * 20));
-      var t = el('text', { x: 300, y: 128 + r * 28, 'text-anchor': 'middle', 'class': 'k-seq', style: 'opacity:' + (0.35 + r * 0.08).toFixed(2) }, g);
-      t.textContent = s;
+      for (var i = 0; i < 90; i++) s += AA[Math.floor(rnd() * 20)];
+      var t = el('text', { x: 0, y: 38 + r * 38, 'class': 'b-bio-seq' + (r % 2 ? ' rev' : '') }, g);
+      t.textContent = s + s;
     }
-    var scan = el('g', { 'class': 'k-scan' }, g);
-    el('rect', { x: 96, y: 108, width: 408, height: 24, rx: 6, 'class': 'k-scanbar' }, scan);
-    el('line', { x1: 96, y1: 132, x2: 504, y2: 132, 'class': 'k-scanline' }, scan);
-    el('path', { d: 'M284 344 L300 358 L316 344 M284 362 L300 376 L316 362', 'class': 'k-chevron' }, g);
-    glow(g, 300, 452, 150, 'bio');
-    var rib = el('g', { 'class': 'k-rib-wipe' }, g), N = 96, K = Math.PI * 6;
-    for (var j = 0; j < N; j++) {
-      var t0 = j / N, t1 = (j + 1) / N;
-      var x0 = 120 + 360 * t0, x1 = 120 + 360 * t1;
-      var c0 = 452 + 26 * Math.sin(K * t0), c1 = 452 + 26 * Math.sin(K * t1);
-      var w0 = 20 * Math.cos(K * t0 + 0.9), w1 = 20 * Math.cos(K * t1 + 0.9);
-      el('polygon', {
-        points: [x0, c0 - w0 / 2, x1, c1 - w1 / 2, x1 + 0.6, c1 + w1 / 2, x0, c0 + w0 / 2].map(function (n) { return n.toFixed(1); }).join(' '),
-        'class': (w0 + w1) >= 0 ? 'k-rib-front' : 'k-rib-back'
-      }, rib);
-    }
-    var b = el('g', { transform: 'translate(300 548)' }, g);
-    el('rect', { x: -104, y: -23, width: 208, height: 46, rx: 23, 'class': 'k-badge' }, b);
-    sphere(b, -80, 0, 7, 'bio');
-    var bt = el('text', { x: 10, y: 5, 'text-anchor': 'middle', 'class': 'k-badge-t' }, b); bt.textContent = 'MIT license · free';
+    var dpath = 'M150 150';
+    for (var k = 0; k < 6; k++) { var x = 150 + k * 50; dpath += ' C' + (x + 15) + ' ' + (k % 2 ? 80 : 220) + ' ' + (x + 35) + ' ' + (k % 2 ? 80 : 220) + ' ' + (x + 50) + ' 150'; }
+    el('path', { d: dpath, 'class': 'b-bio-fold' }, g);
+    el('path', { d: 'M132 72 H112 V228 H132 M468 72 H488 V228 H468', 'class': 'b-bio-br' }, g);
+    var lab = el('text', { x: 300, y: 284, 'text-anchor': 'middle', 'class': 'b-bio-lab' }, g);
+    lab.textContent = 'ESM  ·  open weights  ·  MIT license';
   })();
 
-  // anthropic: one generalist model wired to every step
+  // Anthropic: ink line drawings on clay and oat shapes, joined by a moving dashed loop
   (function () {
-    var g = art('anth'); bg(g, 'anth');
-    el('circle', { cx: 300, cy: 340, r: 200, 'class': 'k-orbit' }, g);
-    el('circle', { cx: 300, cy: 340, r: 128, 'class': 'k-orbit k-orbit-2' }, g);
-    var labels = ['Target', 'Design', 'Optimize', 'Make', 'File', 'Trial'], pts = [];
-    for (var i = 0; i < 6; i++) {
-      var ang = (-90 + i * 60) * Math.PI / 180;
-      pts.push([300 + Math.cos(ang) * 200, 340 + Math.sin(ang) * 200]);
-      el('line', { x1: 300, y1: 340, x2: pts[i][0], y2: pts[i][1], 'class': 'k-spoke' }, g);
-      el('line', { x1: 300, y1: 340, x2: pts[i][0], y2: pts[i][1], 'class': 'k-pulse', style: 'animation-delay:' + (i * 0.4) + 's' }, g);
-    }
-    pts.forEach(function (p, i) {
-      el('rect', { x: p[0] - 46, y: p[1] - 18, width: 92, height: 36, rx: 18, 'class': 'k-node' }, g);
-      var t = el('text', { x: p[0], y: p[1] + 5, 'text-anchor': 'middle', 'class': 'k-node-t' }, g); t.textContent = labels[i];
+    var g = art('anth');
+    el('path', { d: 'M90 250 C70 160 150 90 240 110 C320 128 330 200 300 260 C270 330 170 360 120 320 C100 305 94 280 90 250Z', 'class': 'b-an-clay' }, g);
+    el('path', { d: 'M360 90 C440 60 540 110 530 200 C522 270 450 300 390 270 C340 245 320 120 360 90Z', 'class': 'b-an-oat' }, g);
+    el('path', { d: 'M200 230 C260 380 420 360 450 230 C470 150 300 120 260 200', 'class': 'b-an-flow', fill: 'none' }, g);
+    // flask
+    el('path', { d: 'M168 150 L169 205 L132 272 C126 284 133 296 147 296 L224 295 C238 295 244 283 238 272 L201 205 L201 151 M160 150 L209 149', 'class': 'b-an-ink' }, g);
+    el('path', { d: 'M143 262 C162 255 190 270 228 261', 'class': 'b-an-ink thin' }, g);
+    // document
+    el('path', { d: 'M402 112 L478 111 L500 134 L501 226 L403 227 Z M478 111 L478 134 L500 134', 'class': 'b-an-ink' }, g);
+    [148, 166, 184, 202].forEach(function (y, i) {
+      el('path', { d: 'M418 ' + y + ' L' + (i === 3 ? 456 : 486) + ' ' + y, 'class': 'b-an-ink thin b-an-type', style: 'animation-delay:' + (i * 0.5) + 's' }, g);
     });
-    glow(g, 300, 340, 120, 'anth');
-    sphere(g, 300, 340, 62, 'anth', true);
-    el('circle', { cx: 300, cy: 340, r: 72, 'class': 'k-hub-edge' }, g);
-    [-22, 0, 22].forEach(function (dx, i) { el('circle', { cx: 300 + dx, cy: 344, r: 7, 'class': 'k-type t' + (i + 1) }, g); });
+    // molecule
+    var hx = ring(332, 330, 30, 0.52).map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
+    el('path', { d: 'M' + hx.join(' L') + ' M358 315 L392 296 M306 345 L278 362', 'class': 'b-an-ink' }, g);
+    el('circle', { cx: 392, cy: 296, r: 7, 'class': 'b-an-dot' }, g);
   })();
 
-  // insilico: a capsule on the trial track, at Phase III
+  // line-drawing animations use each path's real length
+  document.querySelectorAll('.b-bio-fold, .b-an-type').forEach(function (p) { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); });
+
+  // Insilico: line icons for the pipeline cards
   (function () {
-    var g = art('ins'); bg(g, 'ins');
-    el('line', { x1: 210, y1: 168, x2: 210, y2: 508, 'class': 'k-track-base' }, g);
-    el('line', { x1: 210, y1: 168, x2: 210, y2: 440, 'class': 'k-track-glow' }, g);
-    el('line', { x1: 210, y1: 168, x2: 210, y2: 440, stroke: 'url(#g-track)', 'class': 'k-track' }, g);
-    glow(g, 210, 440, 60, 'ins');
-    STAGES.forEach(function (s, i) {
-      var y = 168 + i * 68;
-      if (i <= 4) sphere(g, 210, y, i === 4 ? 16 : 11, 'ins');
-      else el('circle', { cx: 210, cy: y, r: 11, 'class': 'k-st-todo' }, g);
-      var t = el('text', { x: 246, y: y + 7, 'class': 'k-st-t' + (i === 4 ? ' k-st-now' : i > 4 ? ' k-st-later' : '') }, g);
-      t.textContent = s;
-    });
-    el('circle', { cx: 210, cy: 440, r: 24, 'class': 'k-ring' }, g);
-    capsule(g, 140, 440, 64, 26, 0, 'pearl', 'ins');
+    var IC = [
+      'M12 3a9 9 0 1 0 0.01 0M12 7.5a4.5 4.5 0 1 0 0.01 0M12 11a1 1 0 1 0 0.01 0',
+      'M12 3 L19.8 7.5 L19.8 16.5 L12 21 L4.2 16.5 L4.2 7.5 Z M12 8 L15.5 10 L15.5 14 L12 16 L8.5 14 L8.5 10 Z',
+      'M9 3 H15 M10 3 V9 L4.5 18.5 C4 19.6 4.6 21 6 21 H18 C19.4 21 20 19.6 19.5 18.5 L14 9 V3 M7 15 H17',
+      'M12 4a3 3 0 1 0 0.01 0M6 20 C6 15 9 13 12 13 C15 13 18 15 18 20',
+      'M8.5 5a2.5 2.5 0 1 0 0.01 0M15.5 5a2.5 2.5 0 1 0 0.01 0M3.5 19 C3.5 14 6 12 8.5 12 C11 12 13.5 14 13.5 19 M11 13 C12.5 12.2 14 12 15.5 12 C18 12 20.5 14 20.5 19',
+      'M5 4 H19 V20 H5 Z M8 9 L10 11 L13.5 7.5 M8 15 L10 17 L13.5 13.5 M15 10 H17 M15 16 H17'
+    ];
+    document.querySelectorAll('[data-ic]').forEach(function (g) { el('path', { d: IC[+g.getAttribute('data-ic')], 'class': 'b-ins-ic' }, g); });
   })();
 
   // leftovers: six glossy orbs, each ringed by how far it has gotten
@@ -677,6 +754,7 @@
     active = idx;
     var scene = secs[idx].getAttribute('data-scene');
     scenes.forEach(function (sc) { sc.classList.toggle('on', sc.getAttribute('data-scene') === scene); });
+    document.getElementById('rx-bench').setAttribute('data-on', scene);
     Array.prototype.forEach.call(railDots, function (d, i) { d.classList.toggle('on', i === idx); d.classList.toggle('past', i < idx); });
     setCounters(scene);
   }
