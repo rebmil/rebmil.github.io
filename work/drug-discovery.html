@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Inter+Tight:wght@200;300&family=DM+Mono&family=Figtree:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400&family=Inter:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/styles.css?v=20261218a">
+<link rel="stylesheet" href="/styles.css?v=20261218b">
 </head>
 <body class="rx">
 
@@ -606,24 +606,31 @@
     document.querySelectorAll('[data-ic]').forEach(function (g) { el('path', { d: IC[+g.getAttribute('data-ic')], 'class': 'b-ins-ic' }, g); });
   })();
 
-  // leftovers: six glossy orbs, each ringed by how far it has gotten
+  // leftovers: a clean race chart, each recipe's line drawn to the furthest stage it has reached
   (function () {
-    var g = art('left'); bg(g, 'left');
-    var items = [{ id: 'classic', n: 'Classic', x: 300, y: 350 }];
-    ['iso', 'chai', 'bio', 'anth', 'ins'].forEach(function (id, i) {
-      var ang = (-90 + i * 72) * Math.PI / 180;
-      items.push({ id: id, n: CO.filter(function (c) { return c.id === id; })[0].name, x: 300 + Math.cos(ang) * 150, y: 350 + Math.sin(ang) * 150 });
+    var g = art('left');
+    el('rect', { width: 600, height: 800, fill: 'url(#bg-left)' }, g);
+    var X0 = 176, W = 64, Y0 = 262, DY = 44;
+    var t = el('text', { x: 48, y: 188, 'class': 'k-race-h' }, g); t.textContent = 'Furthest stage reached';
+    el('line', { x1: 48, y1: 201, x2: 560, y2: 201, 'class': 'k-race-rule' }, g);
+    STAGES.forEach(function (s, i) {
+      var c = el('text', { x: X0 + W * i + W / 2, y: 226, 'text-anchor': 'middle', 'class': 'k-race-col' + (i === 5 ? ' k-race-fin' : '') }, g); c.textContent = s;
+      if (i) el('line', { x1: X0 + W * i, y1: 238, x2: X0 + W * i, y2: Y0 + DY * 5 + 18, 'class': 'k-race-grid' }, g);
     });
-    items.slice(1).forEach(function (it) { el('line', { x1: 300, y1: 350, x2: it.x, y2: it.y, 'class': 'k-link' }, g); });
-    var C = 2 * Math.PI * 64;
-    items.forEach(function (it) {
-      var st = STAGE_OF[it.id];
-      glow(g, it.x, it.y, 86, it.id);
-      el('circle', { cx: it.x, cy: it.y, r: 64, 'class': 'k-stage-track' }, g);
-      el('circle', { cx: it.x, cy: it.y, r: 64, 'class': 'k-stage k-stage-' + it.id, 'stroke-dasharray': (C * st / 6).toFixed(1) + ' ' + C.toFixed(1), transform: 'rotate(-90 ' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ')' }, g);
-      sphere(g, it.x, it.y, 52, it.id === 'classic' ? 'classic' : it.id, true);
-      var t = el('text', { x: it.x, y: it.y + 2, 'text-anchor': 'middle', 'class': 'k-orb-t' }, g); t.textContent = it.n;
-      var s = el('text', { x: it.x, y: it.y + 19, 'text-anchor': 'middle', 'class': 'k-orb-s' }, g); s.textContent = STAGES[st - 1];
+    el('rect', { x: X0 + W * 5, y: 238, width: W, height: DY * 5 + 42, 'class': 'k-race-goal' }, g);
+    var rows = [{ id: 'classic', n: 'Classic' }];
+    ['ins', 'iso', 'anth', 'chai', 'bio'].forEach(function (id) { rows.push({ id: id, n: CO.filter(function (c) { return c.id === id; })[0].name }); });
+    rows.forEach(function (r, i) {
+      var y = Y0 + DY * i, st = STAGE_OF[r.id], x2 = X0 + W * st, len = x2 - X0, d = (0.15 + i * 0.12).toFixed(2) + 's';
+      var n = el('text', { x: 48, y: y + 1, 'class': 'k-race-n' }, g); n.textContent = r.n;
+      var sub = el('text', { x: 48, y: y + 16, 'class': 'k-race-s' }, g); sub.textContent = STAGES[st - 1];
+      el('line', { x1: X0, y1: y + 4, x2: X0 + W * 6, y2: y + 4, 'class': 'k-race-track' }, g);
+      var run = el('line', { x1: X0, y1: y + 4, x2: x2, y2: y + 4, 'class': 'k-race-run k-stage-' + r.id }, g);
+      run.style.setProperty('--len', len); run.style.setProperty('--d', d);
+      var sh = el('line', { x1: X0, y1: y + 4, x2: x2, y2: y + 4, 'class': 'k-race-shine' }, g);
+      sh.style.setProperty('--len', len); sh.style.animationDelay = (1.4 + i * 0.35).toFixed(2) + 's';
+      var cap = el('rect', { x: x2 - 1.5, y: y - 6, width: 3, height: 20, rx: 1.5, 'class': 'k-race-cap k-fill-' + r.id }, g);
+      cap.style.setProperty('--d', d);
     });
   })();
 

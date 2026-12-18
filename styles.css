@@ -2040,17 +2040,50 @@ a.entry:focus-visible .entry-title {
 .k-ring { fill: none; stroke: var(--k-ins-lit); stroke-width: 2; }
 
 /* leftovers */
-.k-link { stroke: var(--k-line); stroke-width: 1.2; stroke-dasharray: 2 5; }
-.k-stage-track { fill: none; stroke: var(--k-line-soft); stroke-width: 4; }
-.k-stage { fill: none; stroke-width: 4; stroke-linecap: round; }
 .k-stage-classic { stroke: var(--k-classic-lit); }
 .k-stage-iso { stroke: var(--k-iso-lit); }
 .k-stage-chai { stroke: var(--k-chai-lit); }
 .k-stage-bio { stroke: var(--k-bio-lit); }
 .k-stage-anth { stroke: var(--k-anth-lit); }
 .k-stage-ins { stroke: var(--k-ins-lit); }
-.k-orb-t { font-family: var(--rx-sans); font-size: 14px; font-weight: 600; fill: var(--k-orb-ink); stroke: var(--k-orb-halo); stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
-.k-orb-s { font-family: var(--rx-sans); font-size: 10.5px; font-weight: 500; letter-spacing: 0.04em; fill: var(--k-orb-ink); opacity: 0.92; stroke: var(--k-orb-halo); stroke-width: 2.5px; paint-order: stroke; stroke-linejoin: round; }
+.k-fill-classic { fill: var(--k-classic-lit); }
+.k-fill-iso { fill: var(--k-iso-lit); }
+.k-fill-chai { fill: var(--k-chai-lit); }
+.k-fill-bio { fill: var(--k-bio-lit); }
+.k-fill-anth { fill: var(--k-anth-lit); }
+.k-fill-ins { fill: var(--k-ins-lit); }
+.k-race-h { font-family: var(--rx-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--k-txt-dim); }
+.k-race-rule { stroke: var(--k-line); stroke-width: 1; }
+.k-race-col { font-family: var(--rx-sans); font-size: 10.5px; font-weight: 500; letter-spacing: 0.02em; fill: var(--k-txt-faint); }
+.k-race-fin { fill: var(--k-txt); font-weight: 600; }
+.k-race-grid { stroke: var(--k-line-soft); stroke-width: 1; }
+.k-race-goal { fill: var(--k-frost); }
+.k-race-n { font-family: var(--rx-sans); font-size: 16px; font-weight: 600; fill: var(--k-txt); }
+.k-race-s { font-family: var(--rx-sans); font-size: 11px; font-weight: 400; fill: var(--k-txt-dim); }
+.k-race-track { stroke: var(--k-line-soft); stroke-width: 6; stroke-linecap: round; }
+.k-race-run {
+  stroke-width: 6; stroke-linecap: butt;
+  stroke-dasharray: calc(var(--len) * 1px) 1000px; stroke-dashoffset: calc(var(--len) * 1px);
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.6, 0, 0.2, 1) var(--d);
+}
+.rx-scene.on .k-race-run { stroke-dashoffset: 0; }
+.k-race-cap { opacity: 0; transition: opacity 0.4s ease calc(var(--d) + 1s); }
+.rx-scene.on .k-race-cap { opacity: 1; }
+.k-race-shine {
+  stroke: var(--k-white); stroke-width: 6; opacity: 0;
+  stroke-dasharray: 22px 2000px; stroke-dashoffset: 22px;
+}
+.rx-scene.on .k-race-shine { animation: k-shine 3.6s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+@keyframes k-shine {
+  0% { stroke-dashoffset: 22px; opacity: 0; }
+  8% { opacity: 0.7; }
+  45% { stroke-dashoffset: calc(var(--len) * -1px); opacity: 0.7; }
+  50%, 100% { stroke-dashoffset: calc(var(--len) * -1px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-race-run, .k-race-cap { transition: none; }
+  .rx-scene.on .k-race-shine { animation: none; }
+}
 
 /* counters sit on the bench as frosted glass */
 .rx-bench .rx-count {
